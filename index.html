@@ -1,0 +1,1660 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiếng Trung 101</title>
+<meta name="description" content="Ghi chú học tiếng Trung cho người Việt mới bắt đầu: phát âm, chữ Hán, 150 từ HSK 1 kèm âm Hán-Việt, ngữ pháp cốt lõi, mẫu câu, thẻ ghi nhớ và bài tự kiểm tra.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1a18'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23fbfaf7' font-family='PingFang SC,Microsoft YaHei,sans-serif'%3E%E4%B8%AD%3C/text%3E%3C/svg%3E">
+<style>
+/* Tài liệu học: giấy, mực đen, mực xanh cho pinyin và chỗ nhấn, bút đỏ chỉ dành cho lỗi. Góc vuông, kẻ mảnh. Theo chế độ sáng/tối của máy. */
+:root {
+  --giay: #fbfaf7; --nen: #ffffff; --muc: #1b1a18; --mo: #5f5b53; --ke: #d9d5cb;
+  --xanh: #1f3f93; --xanh-nhat: #e9eef9;
+  --dung: #17663a; --dung-nhat: #e3f2e8; --sai: #b42318; --sai-nhat: #fbe9e6;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --han: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --giay: #161512; --nen: #1e1d1a; --muc: #ece9e2; --mo: #aaa59a; --ke: #3a3731;
+    --xanh: #a3b8ff; --xanh-nhat: #222a44;
+    --dung: #7fd39b; --dung-nhat: #17301f; --sai: #ff9c8f; --sai-nhat: #3a1d19;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--giay); color: var(--muc); font: 400 17px/1.65 var(--sans); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+p, li { max-width: 70ch; }
+a { color: var(--xanh); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--xanh); outline-offset: 2px; }
+button, select, input { font: inherit; color: inherit; border-radius: 0; }
+.han { font-family: var(--han); font-style: normal; }
+.py { color: var(--xanh); }
+.mo { color: var(--mo); }
+.so-lieu { font-variant-numeric: tabular-nums; }
+
+.trang { max-width: 1180px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+/* đầu trang */
+.dau { padding: 56px 0 0; }
+.dau .nhan { font-size: 14.5px; color: var(--mo); }
+h1 { font: 800 clamp(42px, 8vw, 76px)/1 var(--sans); letter-spacing: -0.03em; margin-top: 14px; }
+.ten-han { margin-top: 12px; font-size: 20px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.ten-han .han { font-size: 30px; letter-spacing: 0.06em; }
+.dan { margin-top: 22px; font-size: 19px; line-height: 1.55; max-width: 58ch; }
+.tom { margin-top: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--muc); border-bottom: 1px solid var(--muc); }
+.tom div { padding: 14px 16px 16px 0; }
+.tom div + div { padding-left: 16px; border-left: 1px solid var(--ke); }
+.tom dt { font-size: 14.5px; color: var(--mo); }
+.tom dd { font: 800 34px/1.1 var(--sans); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+/* khung hai cột: mục lục + nội dung */
+.khung { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 0 64px; align-items: start; }
+.muc-luc { position: sticky; top: 0; padding: 40px 0 24px; max-height: 100vh; overflow-y: auto; font-size: 15px; }
+.muc-luc h2 { font: 700 14.5px/1.4 var(--sans); color: var(--mo); margin-bottom: 10px; }
+.muc-luc ol { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ke); }
+.muc-luc li { border-bottom: 1px solid var(--ke); }
+.muc-luc a { display: grid; grid-template-columns: 22px 1fr; gap: 6px; padding: 9px 4px 9px 0; color: var(--muc); text-decoration: none; line-height: 1.35; }
+.muc-luc a .so { color: var(--mo); font-variant-numeric: tabular-nums; }
+.muc-luc a:hover { color: var(--xanh); }
+.muc-luc a[aria-current="true"] { font-weight: 700; box-shadow: inset 3px 0 0 var(--xanh); padding-left: 10px; }
+.muc-luc a:focus-visible { outline-offset: -3px; }
+main { min-width: 0; padding-bottom: 72px; }
+main > section { padding-top: 40px; scroll-margin-top: 8px; }
+main > section + section { margin-top: 40px; border-top: 2px solid var(--muc); }
+h2 { font: 800 clamp(26px, 4vw, 34px)/1.15 var(--sans); letter-spacing: -0.02em; display: flex; gap: 14px; align-items: baseline; }
+h2 .so { color: var(--xanh); font-variant-numeric: tabular-nums; }
+h3 { font: 700 21px/1.3 var(--sans); margin-top: 40px; scroll-margin-top: 12px; }
+h4 { font: 700 17px/1.4 var(--sans); margin-top: 26px; }
+section p, section ul, section ol, section .cuon, section figure, section dl, .ghi, .dk, .ctr { margin-top: 14px; }
+section .lo-trinh { margin-top: 20px; }
+.tuan p, .tuan dl { margin-top: 6px; }
+section ul, section ol { padding-left: 22px; }
+section li + li { margin-top: 6px; }
+.ghi { font-size: 15px; color: var(--mo); }
+.ke-trai { border-left: 3px solid var(--xanh); padding: 2px 0 2px 16px; }
+.bao-giong, .co-giong-ghi, .bao-luu { display: none; font-size: 15px; color: var(--mo); border-left: 3px solid var(--ke); padding-left: 14px; }
+.khong-giong .bao-giong { display: block; }
+.co-giong .co-giong-ghi { display: block; }
+.bao-luu.hien { display: block; border-left-color: var(--sai); }
+.vuot { display: none; font-size: 14px; color: var(--mo); }
+.vuot.hien { display: block; }
+section .vuot.hien + .cuon { margin-top: 4px; }
+
+/* bảng */
+.cuon { overflow-x: auto; background: var(--nen); border-top: 2px solid var(--muc); border-bottom: 1px solid var(--muc); }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; line-height: 1.5; }
+table.rong { min-width: 620px; }
+table.rong-hon { min-width: 760px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 14px; }
+thead th { font-weight: 600; font-size: 14px; color: var(--mo); border-bottom: 1px solid var(--muc); white-space: nowrap; }
+tbody tr + tr > * { border-top: 1px solid var(--ke); }
+td .han, th .han { font-size: 24px; line-height: 1.25; }
+td.to .han { font-size: 30px; }
+td.hep, .hep, .dong { white-space: nowrap; }
+.han.nho { font-size: 1.12em; line-height: inherit; }
+.bo-vd { display: block; white-space: nowrap; }
+.bo-vd + .bo-vd { margin-top: 2px; }
+td .phu { display: block; font-size: 13.5px; color: var(--mo); margin-top: 2px; }
+td .phu .han { font-size: 17px; }
+tr.nhom th { background: var(--giay); font: 700 15px/1.4 var(--sans); color: var(--muc); padding-top: 18px; border-bottom: 1px solid var(--muc); }
+tbody tr.nhom + tr > * { border-top: 0; }
+.vd { display: block; }
+.vd + .vd { margin-top: 8px; }
+.vd .han { font-size: 20px; }
+.vd .py, .vd .ng { display: block; }
+.vd .ng { color: var(--mo); }
+.net-hinh { width: 44px; height: 44px; display: block; color: var(--muc); }
+.net-hinh .dau-but { fill: var(--xanh); }
+
+/* nút */
+.nut { border: 1.5px solid var(--muc); background: transparent; color: var(--muc); padding: 10px 16px; min-height: 44px; font-weight: 600; font-size: 15.5px; cursor: pointer; }
+.nut:hover { background: var(--xanh-nhat); }
+.nut.chinh { background: var(--muc); color: var(--giay); }
+.nut.chinh:hover { background: var(--xanh); border-color: var(--xanh); }
+.nut[aria-pressed="true"] { background: var(--muc); color: var(--giay); }
+.nut:disabled { opacity: .45; cursor: default; }
+.nghe { display: none; border: 1px solid var(--ke); background: transparent; color: var(--xanh); font-size: 13px; font-weight: 600; line-height: 1; padding: 6px 9px; min-height: 28px; margin-left: 8px; vertical-align: middle; cursor: pointer; white-space: nowrap; }
+.co-giong .nghe { display: inline-block; }
+.nghe:hover { border-color: var(--xanh); background: var(--xanh-nhat); }
+.dk { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; }
+.dk label { display: grid; gap: 4px; font-size: 14.5px; color: var(--mo); min-width: 0; }
+.dk select, .dk input[type="search"] { padding: 9px 12px; min-height: 44px; border: 1.5px solid var(--muc); background: var(--nen); color: var(--muc); font-size: 16px; max-width: 100%; }
+.dk input[type="search"] { width: 250px; }
+.dk .dem { margin-left: auto; font-size: 15px; color: var(--mo); font-variant-numeric: tabular-nums; align-self: center; }
+.dk .chon { display: flex; gap: 8px; align-items: center; min-height: 44px; font-size: 15.5px; color: var(--muc); }
+.dk .chon input { width: 20px; height: 20px; accent-color: var(--xanh); }
+
+/* lộ trình */
+.lo-trinh { border-top: 2px solid var(--muc); border-bottom: 1px solid var(--muc); background: var(--nen); }
+.tuan { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 0 20px; padding: 18px 16px; }
+.tuan + .tuan { border-top: 1px solid var(--ke); }
+.tuan .so-tuan { font: 800 24px/1.2 var(--sans); letter-spacing: -0.01em; }
+.tuan h3 { margin: 0; font-size: 19px; }
+.tuan p { margin-top: 6px; max-width: none; }
+.tuan dl { margin-top: 10px; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 14px; font-size: 15.5px; }
+.tuan dt { color: var(--mo); }
+
+/* hình thanh điệu */
+.thanh-hinh { max-width: 470px; }
+.thanh-hinh svg { display: block; width: 100%; height: auto; }
+.thanh-hinh .luoi { stroke: var(--ke); stroke-width: 1; }
+.thanh-hinh .duong { stroke: var(--muc); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.thanh-hinh .cham { fill: var(--muc); }
+.thanh-hinh text { fill: var(--mo); font: 400 12px var(--sans); }
+.thanh-hinh text.ten { fill: var(--muc); font-weight: 600; }
+figcaption { margin-top: 8px; font-size: 14.5px; color: var(--mo); max-width: 62ch; }
+
+/* ngữ pháp */
+.mau { margin-top: 36px; }
+.mau h3 { margin-top: 0; display: flex; gap: 10px; align-items: baseline; }
+.mau h3 .so { color: var(--xanh); font-variant-numeric: tabular-nums; min-width: 1.6em; }
+.cong-thuc { margin-top: 12px; padding: 10px 14px; background: var(--nen); border-left: 3px solid var(--xanh); font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+.cong-thuc .han { font-size: 19px; }
+.vd-ds { list-style: none; padding: 0 !important; border-top: 1px solid var(--ke); }
+.vd-ds li { max-width: none; padding: 10px 0; border-bottom: 1px solid var(--ke); margin: 0 !important; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2px 20px; align-items: baseline; }
+.vd-ds .han { font-size: 22px; }
+.vd-ds .ng { color: var(--mo); grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.nham { margin-top: 14px; border-left: 3px solid var(--sai); padding: 2px 0 2px 16px; }
+.nham .nhan { font-weight: 700; color: var(--sai); }
+.nham .sai-cau { text-decoration: line-through; text-decoration-color: var(--sai); text-decoration-thickness: 2px; font-size: 20px; }
+.nham .dung-cau .han { font-size: 20px; }
+.nham p { margin-top: 4px; }
+
+/* luyện tập */
+.tien-do { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--muc); border-bottom: 1px solid var(--muc); background: var(--nen); }
+.tien-do div { padding: 12px 16px 14px; }
+.tien-do div + div { border-left: 1px solid var(--ke); }
+.tien-do dt { font-size: 14.5px; color: var(--mo); }
+.tien-do dd { font: 800 26px/1.2 var(--sans); font-variant-numeric: tabular-nums; }
+.the { border: 2px solid var(--muc); background: var(--nen); min-height: 320px; padding: 22px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; cursor: pointer; }
+.the .vt { align-self: stretch; display: flex; justify-content: space-between; font-size: 14.5px; color: var(--mo); font-variant-numeric: tabular-nums; }
+.the .mat { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-width: 0; max-width: 100%; }
+.the .chu { font-size: clamp(64px, 17vw, 124px); line-height: 1.15; }
+.the .chu.dai { font-size: clamp(44px, 11vw, 80px); }
+.the .mat-sau .chu { font-size: clamp(40px, 9vw, 60px); }
+.the .mat-sau .py { font-size: 26px; }
+.the .hv { color: var(--mo); }
+.the .nghia { font-size: 21px; font-weight: 600; max-width: 30ch; }
+.the .vd { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--ke); max-width: 100%; }
+.the .goi-y { font-size: 14.5px; color: var(--mo); }
+.the.da-thuoc { border-color: var(--dung); }
+.hang-nut { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.hang-nut .day { margin-left: auto; }
+.cau { border: 2px solid var(--muc); background: var(--nen); padding: 22px; display: grid; gap: 16px; }
+.cau .dau-cau { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; color: var(--mo); font-variant-numeric: tabular-nums; }
+.buoc { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; }
+.buoc i { height: 6px; background: var(--ke); }
+.buoc i.ht { background: var(--muc); }
+.buoc i.ok { background: var(--dung); }
+.buoc i.no { background: var(--sai); }
+.cau .hoi { font-size: 16px; }
+.cau .de { font: 700 clamp(22px, 4vw, 28px)/1.35 var(--sans); }
+.cau .de .han { font-size: clamp(52px, 12vw, 76px); font-weight: 400; line-height: 1.15; }
+.cau .de .py { font-weight: 600; font-size: 26px; white-space: normal; }
+.cau .de .py b { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 3px; }
+.lua { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.lua button { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: center; text-align: left; padding: 10px 14px; min-height: 56px; border: 1.5px solid var(--ke); background: var(--giay); color: var(--muc); cursor: pointer; font-size: 16.5px; line-height: 1.4; }
+.lua button .k { font-weight: 700; color: var(--mo); font-variant-numeric: tabular-nums; }
+.lua button .han { font-size: 30px; line-height: 1.2; }
+.lua button:hover:not(:disabled) { border-color: var(--xanh); background: var(--xanh-nhat); }
+.lua button:disabled { cursor: default; color: var(--mo); }
+.lua button .kq { display: block; font-size: 13.5px; font-weight: 700; }
+.lua button.dung { border-color: var(--dung); background: var(--dung-nhat); color: var(--muc); }
+.lua button.dung .kq { color: var(--dung); }
+.lua button.sai { border-color: var(--sai); background: var(--sai-nhat); color: var(--muc); }
+.lua button.sai .kq { color: var(--sai); }
+.giai { border-left: 3px solid var(--ke); padding-left: 14px; }
+.giai.ok { border-left-color: var(--dung); }
+.giai.no { border-left-color: var(--sai); }
+.giai b.ok { color: var(--dung); }
+.giai b.no { color: var(--sai); }
+.diem { font: 800 clamp(56px, 12vw, 96px)/1 var(--sans); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.xem-lai { list-style: none; padding: 0 !important; border-top: 1px solid var(--ke); }
+.xem-lai li { padding: 10px 0; border-bottom: 1px solid var(--ke); margin: 0 !important; max-width: none; }
+.xem-lai .han { font-size: 24px; margin-right: 10px; }
+
+.nguon { padding-left: 20px; overflow-wrap: anywhere; }
+.chan { border-top: 2px solid var(--muc); padding: 22px 0 56px; font-size: 15px; color: var(--mo); }
+noscript p { margin: 24px 0; padding: 12px 16px; border: 2px solid var(--sai); }
+
+@media (max-width: 980px) {
+  .khung { display: block; }
+  .muc-luc { position: static; max-height: none; padding: 28px 0 0; }
+  .muc-luc ol { columns: 2; column-gap: 24px; }
+  .muc-luc li { break-inside: avoid; }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .dau { padding-top: 32px; }
+  .dan { font-size: 17.5px; }
+  .tom { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tom div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .tom div:nth-child(n+3) { border-top: 1px solid var(--ke); }
+  .tom dd { font-size: 28px; }
+  main > section { padding-top: 32px; }
+  main > section + section { margin-top: 32px; }
+  th, td { padding: 9px 10px; }
+  thead th { white-space: normal; }
+  .dong { white-space: normal; }
+  /* bảng mẫu câu: mỗi câu thành một khối */
+  .xep { overflow-x: visible; }
+  .xep table, .xep tbody, .xep tr, .xep td { display: block; }
+  .xep thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .xep tr { padding: 12px; }
+  .xep tbody tr + tr { border-top: 1px solid var(--ke); }
+  .xep tbody tr + tr > * { border-top: 0; }
+  .xep td { padding: 0; }
+  .xep td + td { margin-top: 2px; }
+  .xep td:last-child { color: var(--mo); }
+  .tuan { grid-template-columns: 1fr; gap: 4px; padding: 16px 14px; }
+  .tuan dl { grid-template-columns: 84px minmax(0, 1fr); }
+  .dk .dem { margin-left: 0; width: 100%; }
+  .dk label, .dk select, .dk input[type="search"] { width: 100%; }
+  .vd-ds li { grid-template-columns: 1fr; }
+  .vd-ds .ng { grid-column: 1; grid-row: auto; }
+  .lua { grid-template-columns: 1fr; }
+  .cau { padding: 16px 14px; }
+  .tien-do dd { font-size: 21px; }
+  .tien-do div { padding: 10px 10px 12px; }
+  .nghe { min-height: 34px; padding: 8px 10px; }
+  .hang-nut .day { margin-left: 0; }
+  /* bảng từ vựng: mỗi từ thành một khối, không cuộn ngang */
+  .tv-bang { overflow-x: visible; }
+  .tv-bang table, .tv-bang tbody, .tv-bang tr, .tv-bang td, .tv-bang tr.nhom th { display: block; }
+  .tv-bang thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tv-bang tr { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: start; padding: 14px 12px; }
+  .tv-bang tbody tr + tr { border-top: 1px solid var(--ke); }
+  .tv-bang tbody tr + tr > * { border-top: 0; }
+  .tv-bang td { padding: 0; }
+  .tv-bang td.c-han { grid-row: 1 / span 3; min-width: 68px; }
+  .tv-bang td.c-han .han { font-size: 34px; }
+  .tv-bang td.c-han .phu .han { font-size: 18px; }
+  .co-giong .tv-bang td.c-han .nghe { display: block; margin: 6px 0 0; }
+  .tv-bang td.c-py, .tv-bang td.c-hv, .tv-bang td.c-nghia { grid-column: 2; }
+  .tv-bang td.c-py { font-size: 18px; }
+  .tv-bang td.c-hv::before { content: "Hán-Việt: "; color: var(--mo); }
+  .tv-bang td.c-nghia { font-weight: 600; }
+  .tv-bang td.c-nghia .phu { font-weight: 400; }
+  .tv-bang td.c-vd { grid-column: 1 / -1; margin-top: 10px; padding-top: 10px; border-top: 1px dotted var(--ke); }
+  .tv-bang tr.nhom { display: block; padding: 0; }
+  .tv-bang tr.nhom th { padding: 16px 12px 10px; }
+}
+@media print {
+  .muc-luc, .dk, .nghe, #luyen-tap { display: none !important; }
+  .khung { display: block; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+<div class="trang">
+
+<header class="dau">
+  <p class="nhan">Ghi chú học cá nhân · không phải giáo trình chính thức</p>
+  <h1>Tiếng Trung 101</h1>
+  <p class="ten-han"><span class="han" lang="zh-Hans">汉语入门</span> <span class="py" lang="zh-Latn-pinyin">Hànyǔ rùmén</span> <span class="mo">nhập môn tiếng Hán</span></p>
+  <p class="dan">Dành cho người Việt mới bắt đầu học tiếng Trung phổ thông: đọc đúng pinyin, hiểu cách chữ Hán được ghép lại, thuộc 150 từ của HSK cấp 1 và nói được những câu đầu tiên. Chữ giản thể, pinyin có dấu thanh.</p>
+  <dl class="tom">
+    <div><dd data-dem="tu_vung">150</dd><dt>từ vựng HSK 1</dt></div>
+    <div><dd data-dem="ngu_phap">15</dd><dt>mẫu ngữ pháp</dt></div>
+    <div><dd data-dem="mau_cau">40</dd><dt>câu theo tình huống</dt></div>
+    <div><dd data-dem="bo_thu">20</dd><dt>bộ thủ hay gặp</dt></div>
+  </dl>
+</header>
+
+<noscript><p>Trang này cần JavaScript để hiện các bảng, thẻ ghi nhớ và bài trắc nghiệm. Dữ liệu nằm sẵn trong file, không tải gì từ mạng.</p></noscript>
+
+<div class="khung">
+
+<nav class="muc-luc" aria-label="Mục lục">
+  <h2>Mục lục</h2>
+  <ol>
+    <li><a href="#bat-dau"><span class="so">1</span><span>Bắt đầu từ đâu</span></a></li>
+    <li><a href="#phat-am"><span class="so">2</span><span>Phát âm</span></a></li>
+    <li><a href="#chu-han"><span class="so">3</span><span>Chữ Hán</span></a></li>
+    <li><a href="#tu-vung"><span class="so">4</span><span>Từ vựng HSK 1</span></a></li>
+    <li><a href="#ngu-phap"><span class="so">5</span><span>Ngữ pháp cốt lõi</span></a></li>
+    <li><a href="#mau-cau"><span class="so">6</span><span>Mẫu câu theo tình huống</span></a></li>
+    <li><a href="#luyen-tap"><span class="so">7</span><span>Thẻ ghi nhớ và tự kiểm tra</span></a></li>
+    <li><a href="#nguon"><span class="so">8</span><span>Nguồn tham khảo</span></a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="bat-dau">
+  <h2><span class="so">1</span><span>Bắt đầu từ đâu</span></h2>
+  <p>Thứ tự nên theo là âm trước, chữ sau, rồi mới tới từ và câu. Phát âm sai từ đầu thì sửa rất lâu, nên tuần đầu chỉ dành cho pinyin. Mỗi ngày 20 đến 30 phút đều đặn có ích hơn một buổi dài cuối tuần.</p>
+  <p>Người Việt có sẵn hai lợi thế: đã quen nói có thanh điệu, và đã biết rất nhiều từ gốc Hán qua âm Hán-Việt. Chỗ khó nằm ở thanh 3, thanh 4, các âm cong lưỡi và việc nhớ mặt chữ.</p>
+  <div class="lo-trinh" id="lo-trinh"></div>
+  <p class="ghi">Lộ trình chỉ là gợi ý. Tuần nào chưa chắc thì học lại tuần đó, đừng vội sang tuần sau.</p>
+</section>
+
+<section id="phat-am">
+  <h2><span class="so">2</span><span>Phát âm</span></h2>
+  <p>Mỗi chữ Hán đọc thành một âm tiết. Pinyin ghi âm tiết đó bằng chữ Latinh, gồm ba phần: thanh mẫu (phụ âm đầu), vận mẫu (phần vần) và thanh điệu. Ví dụ <span class="han" lang="zh-Hans">好</span> <span class="py" lang="zh-Latn-pinyin">hǎo</span> có thanh mẫu h, vận mẫu ao, thanh 3.</p>
+  <p class="ke-trai">Cột "gần giống" trong các bảng dưới chỉ để dễ hình dung lúc đầu. Không âm nào trùng hẳn với tiếng Việt, nên hãy nghe giọng đọc rồi nhại theo, đừng đọc pinyin theo kiểu đánh vần tiếng Việt.</p>
+  <p class="bao-giong">Máy này không có giọng đọc tiếng Trung chạy ngay trên máy, nên các nút Nghe được ẩn. Có thể tải thêm giọng tiếng Trung trong phần cài đặt giọng đọc của hệ điều hành rồi mở lại trang.</p>
+  <p class="co-giong-ghi">Nút Nghe dùng giọng đọc có sẵn trên máy (<span id="ten-giong"></span>), không gửi gì ra mạng. Giọng máy đọc từng từ khá chuẩn nhưng không thay được người thật.</p>
+
+  <h3 id="thanh-mau"><span data-dem="thanh_mau">21</span> thanh mẫu</h3>
+  <p>Ba cặp b/p, d/t, g/k khác nhau ở luồng hơi bật ra chứ không phải ở độ rung của dây thanh. Thử đặt một tờ giấy mỏng trước miệng: đọc p, t, k thì giấy phải rung, đọc b, d, g thì không.</p>
+  <div class="cuon" tabindex="0" role="region" aria-label="Bảng thanh mẫu"><table>
+    <thead><tr><th scope="col">Pinyin</th><th scope="col">Gần giống tiếng Việt</th><th scope="col">Ví dụ</th></tr></thead>
+    <tbody id="bang-thanh-mau"></tbody>
+  </table></div>
+  <p class="ghi">y và w không phải thanh mẫu thật: chúng là cách viết i, u, ü khi đứng đầu âm tiết (<span class="py" lang="zh-Latn-pinyin">yī</span>, <span class="py" lang="zh-Latn-pinyin">wǔ</span>, <span class="py" lang="zh-Latn-pinyin">yuè</span>).</p>
+
+  <h3 id="van-mau">Vận mẫu</h3>
+  <p>Bảng có <span data-dem="van_mau">38</span> dòng: các vần đơn, vần kép, vần mũi, vần er, ba hàng bắt đầu bằng i, u, ü, và hai cách đọc riêng của chữ i.</p>
+  <div class="cuon" tabindex="0" role="region" aria-label="Bảng vận mẫu"><table>
+    <thead><tr><th scope="col">Pinyin</th><th scope="col">Gần giống tiếng Việt</th><th scope="col">Ví dụ</th></tr></thead>
+    <tbody id="bang-van-mau"></tbody>
+  </table></div>
+  <p>Ba quy tắc viết dễ làm đọc sai:</p>
+  <ul>
+    <li>ü đứng sau j, q, x, y thì bỏ hai chấm: ju, qu, xu, yu vẫn đọc với ü.</li>
+    <li>i, u, ü đứng đầu âm tiết viết thành y, w, yu: <span class="py" lang="zh-Latn-pinyin">yī</span>, <span class="py" lang="zh-Latn-pinyin">wǔ</span>, <span class="py" lang="zh-Latn-pinyin">yuè</span>.</li>
+    <li>iou, uei, uen có thanh mẫu đứng trước thì viết gọn thành iu, ui, un: <span class="py" lang="zh-Latn-pinyin">liù</span>, <span class="py" lang="zh-Latn-pinyin">shuǐ</span>, <span class="py" lang="zh-Latn-pinyin">chūn</span>.</li>
+  </ul>
+
+  <h3 id="thanh-dieu">Bốn thanh và thanh nhẹ</h3>
+  <p>Độ cao của giọng được chia thành năm mức: 1 là chỗ thấp nhất trong giọng nói của mình, 5 là chỗ cao nhất. Mỗi thanh là một đường đi giữa các mức đó.</p>
+  <figure class="thanh-hinh">
+    <svg viewBox="0 0 356 176" role="img" aria-label="Đường nét các thanh trên thang độ cao 1 đến 5: thanh 1 đi ngang ở mức 5; thanh 2 đi lên từ mức 3 tới mức 5; thanh 3 từ mức 2 xuống mức 1 rồi lên mức 4; thanh 4 rơi từ mức 5 xuống mức 1; thanh nhẹ là một tiếng ngắn.">
+      <g class="luoi"><line x1="26" y1="28" x2="352" y2="28"/><line x1="26" y1="56" x2="352" y2="56"/><line x1="26" y1="84" x2="352" y2="84"/><line x1="26" y1="112" x2="352" y2="112"/><line x1="26" y1="140" x2="352" y2="140"/></g>
+      <g text-anchor="middle"><text x="12" y="32">5</text><text x="12" y="60">4</text><text x="12" y="88">3</text><text x="12" y="116">2</text><text x="12" y="144">1</text></g>
+      <path class="duong" d="M38 28 L80 28"/>
+      <path class="duong" d="M104 84 L146 28"/>
+      <path class="duong" d="M170 112 C178 132 184 141 190 140 C198 139 206 90 212 56"/>
+      <path class="duong" d="M236 28 L278 140"/>
+      <circle class="cham" cx="323" cy="98" r="4.5"/>
+      <g text-anchor="middle"><text class="ten" x="59" y="166">Thanh 1</text><text class="ten" x="125" y="166">Thanh 2</text><text class="ten" x="191" y="166">Thanh 3</text><text class="ten" x="257" y="166">Thanh 4</text><text class="ten" x="323" y="166">Nhẹ</text></g>
+    </svg>
+    <figcaption>Mỗi ô là một âm tiết, đọc từ trái sang phải. Bảng bên dưới ghi cùng nội dung bằng chữ.</figcaption>
+  </figure>
+  <div class="cuon" tabindex="0" role="region" aria-label="Bảng thanh điệu"><table class="rong">
+    <thead><tr><th scope="col">Thanh</th><th scope="col">Dấu</th><th scope="col">Mức</th><th scope="col">Cách đọc</th><th scope="col">Gần với tiếng Việt</th><th scope="col">Ví dụ</th></tr></thead>
+    <tbody id="bang-thanh-dieu"></tbody>
+  </table></div>
+  <p>Dấu thanh đặt trên nguyên âm chính: có a hoặc e thì đặt lên a, e; vần ou thì đặt lên o; còn lại đặt lên nguyên âm đứng sau (<span class="py" lang="zh-Latn-pinyin">liù</span>, <span class="py" lang="zh-Latn-pinyin">shuǐ</span>).</p>
+
+  <h3 id="bien-dieu">Biến điệu</h3>
+  <p>Một số thanh đổi cách đọc tùy theo âm tiết đứng sau. Với người mới, cần nắm bốn trường hợp.</p>
+  <div id="bien-dieu-ds"></div>
+  <p class="ke-trai">Trên trang này, pinyin của <span class="han" lang="zh-Hans">不</span> và <span class="han" lang="zh-Hans">一</span> được ghi theo thanh đã đổi (<span class="py" lang="zh-Latn-pinyin">bú shì</span>, <span class="py" lang="zh-Latn-pinyin">yí ge</span>) để nhìn là đọc được. Từ điển thì ghi thanh gốc <span class="py" lang="zh-Latn-pinyin">bù</span>, <span class="py" lang="zh-Latn-pinyin">yī</span>. Thanh 3 không bao giờ đổi cách viết.</p>
+
+  <h3 id="hay-sai">Những âm người Việt hay đọc sai</h3>
+  <ul>
+    <li><strong>zh, ch, sh, r.</strong> Cong đầu lưỡi lên phía vòm cứng. Lỗi hay gặp: đọc zh thành "ch" hoặc "gi", đọc ch mà không bật hơi, đọc sh thành "x", đọc r thành "d" hoặc rung lưỡi. Luyện với <span class="han" lang="zh-Hans">这</span> <span class="py" lang="zh-Latn-pinyin">zhè</span>, <span class="han" lang="zh-Hans">吃</span> <span class="py" lang="zh-Latn-pinyin">chī</span>, <span class="han" lang="zh-Hans">是</span> <span class="py" lang="zh-Latn-pinyin">shì</span>, <span class="han" lang="zh-Hans">人</span> <span class="py" lang="zh-Latn-pinyin">rén</span>.</li>
+    <li><strong>j, q, x.</strong> Đầu lưỡi hạ xuống sau răng dưới, mặt lưỡi nâng lên, môi bẹt như đang cười. q không phải "qu" của tiếng Việt: nó là j có bật hơi. Sau j, q, x chỉ có i và ü, nên ju, qu, xu luôn đọc với ü. Luyện với <span class="han" lang="zh-Hans">家</span> <span class="py" lang="zh-Latn-pinyin">jiā</span>, <span class="han" lang="zh-Hans">七</span> <span class="py" lang="zh-Latn-pinyin">qī</span>, <span class="han" lang="zh-Hans">小</span> <span class="py" lang="zh-Latn-pinyin">xiǎo</span>, <span class="han" lang="zh-Hans">去</span> <span class="py" lang="zh-Latn-pinyin">qù</span>.</li>
+    <li><strong>z, c, s.</strong> Đầu lưỡi chạm chân răng trên. Chữ c là cái bẫy lớn nhất: nó đọc như "ts" có bật hơi, không phải "c, k". <span class="han" lang="zh-Hans">菜</span> <span class="py" lang="zh-Latn-pinyin">cài</span> đọc gần "tsai", không phải "cai". Luyện với <span class="han" lang="zh-Hans">在</span> <span class="py" lang="zh-Latn-pinyin">zài</span>, <span class="han" lang="zh-Hans">菜</span> <span class="py" lang="zh-Latn-pinyin">cài</span>, <span class="han" lang="zh-Hans">三</span> <span class="py" lang="zh-Latn-pinyin">sān</span>.</li>
+    <li><strong>Chữ i sau z, c, s, zh, ch, sh, r.</strong> Không đọc là "i" mà gần "ư": <span class="han" lang="zh-Hans">四</span> <span class="py" lang="zh-Latn-pinyin">sì</span>, <span class="han" lang="zh-Hans">吃</span> <span class="py" lang="zh-Latn-pinyin">chī</span>, <span class="han" lang="zh-Hans">是</span> <span class="py" lang="zh-Latn-pinyin">shì</span>, <span class="han" lang="zh-Hans">日</span> <span class="py" lang="zh-Latn-pinyin">rì</span>.</li>
+    <li><strong>ü.</strong> Giữ lưỡi ở vị trí của i rồi chúm môi như u. Chỉ viết đủ hai chấm sau n và l (<span class="han" lang="zh-Hans">女</span> <span class="py" lang="zh-Latn-pinyin">nǚ</span>, <span class="han" lang="zh-Hans">绿</span> <span class="py" lang="zh-Latn-pinyin">lǜ</span>); sau j, q, x, y viết u nhưng vẫn đọc ü (<span class="han" lang="zh-Hans">去</span> <span class="py" lang="zh-Latn-pinyin">qù</span>, <span class="han" lang="zh-Hans">月</span> <span class="py" lang="zh-Latn-pinyin">yuè</span>).</li>
+    <li><strong>Thanh 3.</strong> Đừng cố đọc đủ đường xuống rồi lên ở mọi chỗ. Trong câu, thanh 3 chủ yếu là một thanh thấp. Lỗi hay gặp: đọc như thanh hỏi rồi vút lên cao, nghe thành thanh 2; và quên đổi thanh khi hai thanh 3 đứng liền nhau.</li>
+    <li><strong>Thanh 1 và thanh 4.</strong> Thanh 1 hay bị hạ xuống ngang giọng nói thường; nó phải cao và giữ đều. Thanh 4 hay bị đọc thành thanh nặng hoặc thanh huyền; nó phải bắt đầu cao như thanh 1 rồi rơi thẳng xuống.</li>
+  </ul>
+</section>
+
+<section id="chu-han">
+  <h2><span class="so">3</span><span>Chữ Hán</span></h2>
+  <p>Chữ Hán ghi nghĩa chứ không đánh vần. Mỗi chữ là một khối vuông ghép từ các nét, và phần lớn chữ gồm hai phần: một phần gợi nghĩa, gọi là bộ thủ, và một phần gợi âm. Biết các nét, thứ tự viết và vài chục bộ thủ thì chữ mới không còn là một hình vẽ phải nhớ nguyên khối.</p>
+
+  <h3 id="net"><span data-dem="net">8</span> nét cơ bản</h3>
+  <p>Mọi chữ đều ghép từ một số ít nét. Chấm tròn trong hình là chỗ đặt bút.</p>
+  <div class="cuon" tabindex="0" role="region" aria-label="Bảng các nét cơ bản"><table class="rong">
+    <thead><tr><th scope="col">Nét</th><th scope="col">Tên</th><th scope="col">Tên tiếng Trung</th><th scope="col">Cách viết</th><th scope="col">Có trong chữ</th></tr></thead>
+    <tbody id="bang-net"></tbody>
+  </table></div>
+
+  <h3 id="thu-tu-net"><span data-dem="thu_tu_net">7</span> quy tắc thứ tự nét</h3>
+  <p>Viết đúng thứ tự thì chữ cân, viết nhanh, và các ứng dụng nhận chữ viết tay mới đoán đúng chữ mình vừa viết.</p>
+  <div class="cuon" tabindex="0" role="region" aria-label="Bảng quy tắc thứ tự nét"><table>
+    <thead><tr><th scope="col">Quy tắc</th><th scope="col">Ví dụ</th><th scope="col">Viết thế nào</th></tr></thead>
+    <tbody id="bang-thu-tu"></tbody>
+  </table></div>
+
+  <h3 id="bo-thu"><span data-dem="bo_thu">20</span> bộ thủ hay gặp</h3>
+  <p>Từ điển truyền thống xếp chữ theo 214 bộ thủ. Hai mươi bộ dưới đây có mặt trong rất nhiều từ đầu tiên. Nhiều bộ đổi sang dạng gọn khi nằm trong chữ, ví dụ <span class="han" lang="zh-Hans">人</span> thành <span class="han" lang="zh-Hans">亻</span>, <span class="han" lang="zh-Hans">水</span> thành <span class="han" lang="zh-Hans">氵</span>. Nhìn ra bộ thủ là đoán được chữ nói về chuyện gì.</p>
+  <div class="cuon" tabindex="0" role="region" aria-label="Bảng bộ thủ"><table class="rong rong-hon">
+    <thead><tr><th scope="col">Bộ</th><th scope="col">Chữ gốc</th><th scope="col">Tên Hán-Việt</th><th scope="col">Gợi nghĩa</th><th scope="col">Thường nằm ở</th><th scope="col">Ví dụ</th></tr></thead>
+    <tbody id="bang-bo-thu"></tbody>
+  </table></div>
+
+  <h3 id="gian-phon">Giản thể và phồn thể</h3>
+  <p>Chữ giản thể được Trung Quốc đại lục chuẩn hóa từ thập niên 1950, nay dùng ở đại lục, Singapore và Malaysia. Chữ phồn thể vẫn dùng ở Đài Loan, Hồng Kông, Ma Cao, và là dạng chữ trên hoành phi, câu đối, sách Hán Nôm ở Việt Nam.</p>
+  <p>Hai bộ chữ đọc như nhau và dùng chung ngữ pháp, chỉ khác hình chữ, mà cũng không phải chữ nào cũng khác: trong <span data-dem="chu_khac">174</span> chữ tạo nên 150 từ HSK 1, có <span data-dem="chu_phon_khac">60</span> chữ mang dạng phồn thể khác. Bảng dưới gồm <span data-dem="gian_phon">14</span> cặp tiêu biểu cho các cách giản lược.</p>
+  <div class="cuon" tabindex="0" role="region" aria-label="Bảng so sánh giản thể và phồn thể"><table>
+    <thead><tr><th scope="col">Giản thể</th><th scope="col">Phồn thể</th><th scope="col">Pinyin</th><th scope="col">Nghĩa</th><th scope="col">Khác ở đâu</th></tr></thead>
+    <tbody id="bang-gian-phon"></tbody>
+  </table></div>
+  <p>Học giản thể trước là đủ cho HSK. Sau này cần đọc phồn thể thì phần lớn đoán được nhờ mấy cách giản lược trên; trong bảng từ vựng, từ nào có dạng phồn thể khác đều được ghi kèm.</p>
+</section>
+
+<section id="tu-vung">
+  <h2><span class="so">4</span><span>Từ vựng HSK 1</span></h2>
+  <p>HSK là kỳ thi năng lực tiếng Trung do Trung Quốc tổ chức. Bảng dưới là <span data-dem="tu_vung">150</span> từ của cấp 1 theo danh sách HSK 2.0 công bố năm 2012, xếp lại thành <span data-dem="chu_de">12</span> chủ đề. Mỗi từ có chữ Hán, pinyin, âm Hán-Việt, nghĩa và một câu ví dụ ngắn.</p>
+  <p class="bao-giong">Máy này không có giọng đọc tiếng Trung chạy ngay trên máy, nên các nút Nghe được ẩn.</p>
+  <div class="dk">
+    <label for="tv-chu-de">Chủ đề<select id="tv-chu-de"></select></label>
+    <label for="tv-tim">Tìm chữ, pinyin hoặc nghĩa<input type="search" id="tv-tim" autocomplete="off" spellcheck="false" placeholder="ví dụ: 学, xue, học"></label>
+    <span class="dem" id="tv-dem" aria-live="polite"></span>
+  </div>
+  <div class="cuon tv-bang" tabindex="0" role="region" aria-label="Bảng 150 từ HSK 1"><table>
+    <thead><tr><th scope="col">Chữ Hán</th><th scope="col">Pinyin</th><th scope="col">Hán-Việt</th><th scope="col">Nghĩa</th><th scope="col">Ví dụ</th></tr></thead>
+    <tbody id="tv-than"></tbody>
+  </table></div>
+  <p id="tv-trong" class="ghi" hidden>Không có từ nào khớp. Thử gõ pinyin không dấu hoặc bỏ bớt chữ.</p>
+
+  <h3 id="han-viet">Tận dụng âm Hán-Việt</h3>
+  <p>Âm Hán-Việt là cách người Việt đọc chữ Hán, phần lớn giữ từ cách đọc thời Đường. Tiếng Việt lại có rất nhiều từ gốc Hán, nhất là từ trong sách vở. Vì vậy mỗi chữ Hán học được thường kéo theo một chuỗi từ đã biết: học <span class="han" lang="zh-Hans">学</span> <span class="py" lang="zh-Latn-pinyin">xué</span> là "học" thì <span class="han" lang="zh-Hans">学生</span> (học sinh), <span class="han" lang="zh-Hans">学校</span> (học hiệu), <span class="han" lang="zh-Hans">同学</span> (đồng học) tự sáng nghĩa.</p>
+  <p>Gặp từ mới, hãy thử đọc âm Hán-Việt trước khi xem nghĩa. Sẽ rơi vào một trong ba trường hợp:</p>
+  <ul>
+    <li><strong>Hiểu ngay.</strong> <span class="han" lang="zh-Hans">医院</span> y viện, <span class="han" lang="zh-Hans">电影</span> điện ảnh, <span class="han" lang="zh-Hans">朋友</span> bằng hữu, <span class="han" lang="zh-Hans">飞机</span> phi cơ, <span class="han" lang="zh-Hans">学习</span> học tập.</li>
+    <li><strong>Hiểu khi ghép nghĩa từng chữ.</strong> <span class="han" lang="zh-Hans">今天</span> kim thiên là ngày nay, <span class="han" lang="zh-Hans">水果</span> thủy quả là quả nhiều nước, tức trái cây, <span class="han" lang="zh-Hans">电脑</span> điện não là bộ óc chạy điện, tức máy tính.</li>
+    <li><strong>Không giúp được gì, phải học thuộc.</strong> <span class="han" lang="zh-Hans">东西</span>, <span class="han" lang="zh-Hans">什么</span>, <span class="han" lang="zh-Hans">怎么</span> và các trợ từ như <span class="han" lang="zh-Hans">的</span>, <span class="han" lang="zh-Hans">了</span>, <span class="han" lang="zh-Hans">吗</span>, <span class="han" lang="zh-Hans">呢</span>.</li>
+  </ul>
+  <h4>Từ âm Hán-Việt đoán phụ âm của pinyin</h4>
+  <p>Hai cách đọc cùng một gốc nên phụ âm đầu đổi theo lối khá đều. Các cặp dưới đây rút ra từ chính 150 từ của bảng trên; chúng là xu hướng, không phải luật.</p>
+  <div class="cuon" tabindex="0" role="region" aria-label="Bảng tương ứng giữa pinyin và âm Hán-Việt"><table>
+    <thead><tr><th scope="col">Pinyin</th><th scope="col">Hán-Việt thường là</th><th scope="col">Ví dụ</th></tr></thead>
+    <tbody id="bang-tuong-ung"></tbody>
+  </table></div>
+  <h4>Từ dấu của âm Hán-Việt đoán thanh</h4>
+  <p>Đếm trên <span data-dem="hv_tong">158</span> chữ có thanh rõ ràng trong 150 từ này thì thấy dấu của âm Hán-Việt báo trước thanh của tiếng Trung khá tốt:</p>
+  <div class="cuon" tabindex="0" role="region" aria-label="Bảng tương ứng giữa dấu Hán-Việt và thanh tiếng Trung"><table class="rong">
+    <thead><tr><th scope="col">Âm Hán-Việt mang dấu</th><th scope="col">Tiếng Trung thường là</th><th scope="col">Trong 150 từ này</th><th scope="col">Ví dụ</th></tr></thead>
+    <tbody>
+      <tr><td>ngang</td><td>thanh 1</td><td class="so-lieu"><span data-dem="hv_ngang_1">33</span> trên <span data-dem="hv_ngang">44</span> chữ</td><td>thiên <span class="han" lang="zh-Hans">天</span> <span class="py" lang="zh-Latn-pinyin">tiān</span></td></tr>
+      <tr><td>huyền</td><td>thanh 2</td><td class="so-lieu"><span data-dem="hv_huyen_2">10</span> trên <span data-dem="hv_huyen">11</span> chữ</td><td>trà <span class="han" lang="zh-Hans">茶</span> <span class="py" lang="zh-Latn-pinyin">chá</span></td></tr>
+      <tr><td>hỏi, ngã</td><td>thanh 3</td><td class="so-lieu"><span data-dem="hv_hoi_nga_3">31</span> trên <span data-dem="hv_hoi_nga">31</span> chữ</td><td>hảo <span class="han" lang="zh-Hans">好</span> <span class="py" lang="zh-Latn-pinyin">hǎo</span>, ngũ <span class="han" lang="zh-Hans">五</span> <span class="py" lang="zh-Latn-pinyin">wǔ</span></td></tr>
+      <tr><td>sắc, nặng (không tận cùng p, t, c, ch)</td><td>thanh 4</td><td class="so-lieu"><span data-dem="hv_sac_nang_4">43</span> trên <span data-dem="hv_sac_nang">48</span> chữ</td><td>đại <span class="han" lang="zh-Hans">大</span> <span class="py" lang="zh-Latn-pinyin">dà</span>, khứ <span class="han" lang="zh-Hans">去</span> <span class="py" lang="zh-Latn-pinyin">qù</span></td></tr>
+      <tr><td>tận cùng p, t, c, ch</td><td>không đoán được</td><td class="so-lieu"><span data-dem="hv_tac">24</span> chữ, rải ở cả bốn thanh</td><td>học <span class="han" lang="zh-Hans">学</span> <span class="py" lang="zh-Latn-pinyin">xué</span>, lục <span class="han" lang="zh-Hans">六</span> <span class="py" lang="zh-Latn-pinyin">liù</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="ghi">Con số chỉ đúng với 150 từ ở đây và phụ thuộc vào âm Hán-Việt đã chọn cho những chữ có nhiều âm. Với vốn từ lớn hơn sẽ có thêm ngoại lệ.</p>
+  <p class="ke-trai">Âm Hán-Việt là cái móc để nhớ nghĩa và đoán chữ. Đừng dùng nó để đọc tiếng Trung: <span class="han" lang="zh-Hans">学</span> đọc là <span class="py" lang="zh-Latn-pinyin">xué</span>, không phải "học".</p>
+
+  <h4 id="ban-gia">Bạn giả: âm quen mà nghĩa khác</h4>
+  <p>Có những từ đọc âm Hán-Việt lên nghe rất quen, nhưng người Trung Quốc dùng với nghĩa khác hẳn. Dưới đây là <span data-dem="ban_gia">12</span> từ dễ gặp sớm.</p>
+  <div class="cuon" tabindex="0" role="region" aria-label="Bảng các từ bạn giả"><table class="rong">
+    <thead><tr><th scope="col">Từ</th><th scope="col">Pinyin</th><th scope="col">Âm Hán-Việt</th><th scope="col">Dễ tưởng là</th><th scope="col">Nghĩa trong tiếng Trung</th></tr></thead>
+    <tbody id="bang-ban-gia"></tbody>
+  </table></div>
+</section>
+
+<section id="ngu-phap">
+  <h2><span class="so">5</span><span>Ngữ pháp cốt lõi</span></h2>
+  <p>Tiếng Trung không chia động từ, không phân số ít số nhiều, không có giống. Nghĩa ngữ pháp nằm ở trật tự từ và một số hư từ. <span data-dem="ngu_phap">15</span> mẫu dưới đây đủ để đặt phần lớn câu ở trình độ HSK 1. Mỗi mẫu kèm một chỗ người Việt hay nhầm.</p>
+  <div id="ngu-phap-ds"></div>
+</section>
+
+<section id="mau-cau">
+  <h2><span class="so">6</span><span>Mẫu câu theo tình huống</span></h2>
+  <p><span data-dem="mau_cau">40</span> câu cho <span data-dem="tinh_huong">7</span> tình huống gặp ngay trong những ngày đầu. Một số câu dùng từ ngoài danh sách HSK 1 vì thực tế cần tới, ví dụ <span class="han" lang="zh-Hans">贵</span> <span class="py" lang="zh-Latn-pinyin">guì</span> (đắt) hay <span class="han" lang="zh-Hans">洗手间</span> <span class="py" lang="zh-Latn-pinyin">xǐshǒujiān</span> (nhà vệ sinh).</p>
+  <div id="mau-cau-ds"></div>
+  <p class="ghi">Số từ 11 đến 99 ghép giống tiếng Việt: <span class="han" lang="zh-Hans">二十五</span> <span class="py" lang="zh-Latn-pinyin">èrshíwǔ</span> là hai mươi lăm. Ngày tháng nói từ lớn đến nhỏ: năm, tháng, ngày, rồi mới tới thứ và giờ.</p>
+</section>
+
+<section id="luyen-tap">
+  <h2><span class="so">7</span><span>Thẻ ghi nhớ và tự kiểm tra</span></h2>
+  <p>Chọn một chủ đề rồi lật thẻ cho quen mặt chữ, sau đó làm bài trắc nghiệm. Tiến độ được lưu ngay trong trình duyệt này và không gửi đi đâu.</p>
+  <p class="bao-giong">Máy này không có giọng đọc tiếng Trung chạy ngay trên máy, nên các nút Nghe được ẩn. Bài chọn thanh điệu vẫn làm được bằng cách nhìn chữ và nhớ lại.</p>
+  <p class="bao-luu" id="bao-luu">Trình duyệt không cho lưu dữ liệu, nên tiến độ sẽ mất khi tải lại trang. Mọi thứ khác vẫn dùng được.</p>
+  <div class="dk">
+    <label for="lt-chu-de">Chủ đề luyện tập<select id="lt-chu-de"></select></label>
+  </div>
+  <dl class="tien-do" id="tien-do" aria-live="polite">
+    <div><dt>Thẻ đã thuộc</dt><dd id="td-thuoc">0/0</dd></div>
+    <div><dt>Câu trắc nghiệm đã làm</dt><dd id="td-lam">0</dd></div>
+    <div><dt>Trả lời đúng</dt><dd id="td-dung">0</dd></div>
+  </dl>
+
+  <h3 id="the">Thẻ ghi nhớ</h3>
+  <div class="dk">
+    <label class="chon"><input type="checkbox" id="the-chua-thuoc">Chỉ hiện thẻ chưa thuộc</label>
+  </div>
+  <div id="the-vung" class="ctr">
+    <div class="the" id="the-khung" tabindex="0" role="group" aria-label="Thẻ ghi nhớ" aria-describedby="the-phim"></div>
+    <div class="hang-nut">
+      <button type="button" class="nut chinh" id="the-lat">Lật thẻ</button>
+      <button type="button" class="nut" id="the-truoc">Thẻ trước</button>
+      <button type="button" class="nut" id="the-sau">Thẻ sau</button>
+      <button type="button" class="nut" id="the-thuoc" aria-pressed="false">Đã thuộc</button>
+      <button type="button" class="nut day" id="the-tron">Trộn thẻ</button>
+    </div>
+    <p class="ghi" id="the-phim">Khi đang ở thẻ: phím cách hoặc Enter để lật, mũi tên trái phải để chuyển thẻ, phím T để đánh dấu đã thuộc.</p>
+  </div>
+  <p id="the-het" class="ke-trai" hidden>Không còn thẻ nào chưa thuộc trong chủ đề này. Bỏ dấu chọn ở trên để xem lại tất cả.</p>
+
+  <h3 id="trac-nghiem">Trắc nghiệm</h3>
+  <div class="dk" id="tn-dk">
+    <label for="tn-loai">Kiểu câu hỏi<select id="tn-loai">
+      <option value="tron">Trộn cả ba kiểu</option>
+      <option value="han-nghia">Nhìn chữ Hán, chọn nghĩa</option>
+      <option value="nghia-han">Nhìn nghĩa, chọn chữ Hán</option>
+      <option value="thanh">Chọn thanh điệu</option>
+    </select></label>
+    <label for="tn-so">Số câu<select id="tn-so"><option value="10">10 câu</option><option value="20">20 câu</option></select></label>
+    <button type="button" class="nut chinh" id="tn-bat-dau">Bắt đầu</button>
+  </div>
+  <div id="tn-vung" class="ctr" aria-live="polite"></div>
+
+  <h3 id="tien-do-chu-de">Tiến độ theo chủ đề</h3>
+  <div class="cuon" tabindex="0" role="region" aria-label="Bảng tiến độ theo chủ đề"><table>
+    <thead><tr><th scope="col">Chủ đề</th><th scope="col">Số từ</th><th scope="col">Đã thuộc</th><th scope="col">Trắc nghiệm: đúng / đã làm</th></tr></thead>
+    <tbody id="bang-tien-do"></tbody>
+  </table></div>
+  <div class="hang-nut">
+    <button type="button" class="nut" id="xoa-tien-do">Xóa tiến độ</button>
+  </div>
+  <p class="ghi" id="xoa-ghi" aria-live="polite"></p>
+</section>
+
+<section id="nguon">
+  <h2><span class="so">8</span><span>Nguồn tham khảo</span></h2>
+  <p>Danh sách từ, pinyin, âm Hán-Việt, bộ thủ và các cặp giản thể, phồn thể đã được so với những nguồn dưới đây. Phần giải thích và câu ví dụ là tự viết.</p>
+  <ol class="nguon">
+    <li>Danh sách 150 từ HSK cấp 1 do Hanban công bố năm 2012, qua bản lưu của hskhsk.com: <a href="https://hskhsk.com/word-lists">hskhsk.com/word-lists</a> và <a href="https://github.com/glxxyz/hskhsk.com/tree/main/data/lists">kho dữ liệu trên GitHub</a>.</li>
+    <li>Chinese Testing International, đơn vị tổ chức kỳ thi HSK: <a href="https://www.chinesetest.cn/">chinesetest.cn</a>.</li>
+    <li>CC-CEDICT, từ điển Trung–Anh mở (giấy phép CC BY-SA 4.0), dùng để so pinyin và dạng phồn thể: <a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict">mdbg.net</a>.</li>
+    <li>Unihan Database của Unicode, dùng để so âm đọc và bộ thủ của từng chữ: <a href="https://www.unicode.org/charts/unihan.html">unicode.org/charts/unihan.html</a>.</li>
+    <li>Từ điển Hán Nôm, dùng để so âm Hán-Việt, tên bộ thủ và thứ tự nét: <a href="https://hvdic.thivien.net/">hvdic.thivien.net</a>.</li>
+    <li>Wiktionary tiếng Anh, nguồn thứ hai cho âm Hán-Việt: <a href="https://en.wiktionary.org/">en.wiktionary.org</a>.</li>
+  </ol>
+  <p class="ghi">Những chỗ chưa so được với nguồn, hoặc phải tự chọn giữa nhiều cách đọc, được liệt kê trong file CHUA-DOI-CHIEU.md đi kèm trang này.</p>
+</section>
+
+</main>
+</div>
+
+<footer class="chan">
+  <p>Ghi chú học cá nhân, có thể còn sai sót. Thấy chỗ nào ngờ ngợ thì tra lại từ điển.</p>
+</footer>
+
+</div>
+
+<!-- Dữ liệu của trang: một khối JSON, mỗi mục một dòng. kiem-du-lieu.py đọc khối này. -->
+<script type="application/json" id="du-lieu">
+{
+"ghi_chu": "Dữ liệu của trang Tiếng Trung 101. Pinyin ghi 不 và 一 theo thanh đã biến điệu; thanh 3 không đổi cách viết.",
+"chu_de": [
+  {"id": "dai-tu", "ten": "Đại từ và từ để hỏi"},
+  {"id": "so", "ten": "Số đếm và lượng từ"},
+  {"id": "thoi-gian", "ten": "Thời gian"},
+  {"id": "nguoi", "ten": "Người và gia đình"},
+  {"id": "noi-chon", "ten": "Nơi chốn và vị trí"},
+  {"id": "an-uong", "ten": "Ăn uống"},
+  {"id": "do-vat", "ten": "Đồ vật, xe cộ, con vật"},
+  {"id": "hoc", "ten": "Học và ngôn ngữ"},
+  {"id": "hoat-dong", "ten": "Hoạt động hằng ngày"},
+  {"id": "dong-tu-nen", "ten": "Động từ nền"},
+  {"id": "tinh-chat", "ten": "Tính chất, mức độ, thời tiết"},
+  {"id": "hu-tu", "ten": "Trợ từ và câu giao tiếp"}
+],
+"tu_vung": [
+  {"id": 1, "han": "我", "pinyin": "wǒ", "hanviet": "ngã", "nghia": "tôi, mình", "chu_de": "dai-tu", "phon": "我", "vi_du": {"han": "我是学生。", "pinyin": "Wǒ shì xuésheng.", "nghia": "Tôi là học sinh."}},
+  {"id": 2, "han": "你", "pinyin": "nǐ", "hanviet": "nhĩ", "nghia": "bạn, anh, chị (ngôi thứ hai)", "chu_de": "dai-tu", "phon": "你", "vi_du": {"han": "你好！", "pinyin": "Nǐ hǎo!", "nghia": "Chào bạn!"}, "ghi_chu": "Kính trọng thì dùng 您 nín."},
+  {"id": 3, "han": "他", "pinyin": "tā", "hanviet": "tha", "nghia": "anh ấy, ông ấy", "chu_de": "dai-tu", "phon": "他", "vi_du": {"han": "他是我朋友。", "pinyin": "Tā shì wǒ péngyou.", "nghia": "Anh ấy là bạn tôi."}},
+  {"id": 4, "han": "她", "pinyin": "tā", "hanviet": "tha", "nghia": "cô ấy, bà ấy", "chu_de": "dai-tu", "phon": "她", "vi_du": {"han": "她是老师。", "pinyin": "Tā shì lǎoshī.", "nghia": "Cô ấy là giáo viên."}, "ghi_chu": "Đọc giống hệt 他, chỉ khác chữ viết."},
+  {"id": 5, "han": "我们", "pinyin": "wǒmen", "hanviet": "ngã môn", "nghia": "chúng tôi, chúng ta", "chu_de": "dai-tu", "phon": "我們", "vi_du": {"han": "我们去学校。", "pinyin": "Wǒmen qù xuéxiào.", "nghia": "Chúng tôi đi đến trường."}, "ghi_chu": "Thêm 们 men sau đại từ chỉ người để thành số nhiều: 你们, 他们."},
+  {"id": 6, "han": "这", "pinyin": "zhè", "hanviet": "giá", "nghia": "này, đây", "chu_de": "dai-tu", "phon": "這", "vi_du": {"han": "这是我妈妈。", "pinyin": "Zhè shì wǒ māma.", "nghia": "Đây là mẹ tôi."}},
+  {"id": 7, "han": "那", "pinyin": "nà", "hanviet": "na", "nghia": "kia, đó", "chu_de": "dai-tu", "phon": "那", "vi_du": {"han": "那是谁？", "pinyin": "Nà shì shéi?", "nghia": "Kia là ai?"}},
+  {"id": 8, "han": "哪", "pinyin": "nǎ", "hanviet": "ná", "nghia": "nào", "chu_de": "dai-tu", "phon": "哪", "vi_du": {"han": "你是哪国人？", "pinyin": "Nǐ shì nǎ guó rén?", "nghia": "Bạn là người nước nào?"}, "ghi_chu": "Khác 那 nà ở thanh điệu và bộ 口 bên trái."},
+  {"id": 9, "han": "哪儿", "pinyin": "nǎr", "hanviet": "ná nhi", "nghia": "ở đâu, chỗ nào", "chu_de": "dai-tu", "phon": "哪兒", "vi_du": {"han": "你去哪儿？", "pinyin": "Nǐ qù nǎr?", "nghia": "Bạn đi đâu?"}, "ghi_chu": "Miền Nam Trung Quốc và Đài Loan hay nói 哪里 nǎlǐ."},
+  {"id": 10, "han": "谁", "pinyin": "shéi", "hanviet": "thùy", "nghia": "ai", "chu_de": "dai-tu", "phon": "誰", "vi_du": {"han": "他是谁？", "pinyin": "Tā shì shéi?", "nghia": "Anh ấy là ai?"}, "ghi_chu": "Cũng đọc shuí, trang trọng hơn."},
+  {"id": 11, "han": "什么", "pinyin": "shénme", "hanviet": "thập ma", "nghia": "gì, cái gì", "chu_de": "dai-tu", "phon": "什麼", "vi_du": {"han": "你叫什么名字？", "pinyin": "Nǐ jiào shénme míngzi?", "nghia": "Bạn tên là gì?"}},
+  {"id": 12, "han": "多少", "pinyin": "duōshao", "hanviet": "đa thiểu", "nghia": "bao nhiêu", "chu_de": "dai-tu", "phon": "多少", "vi_du": {"han": "这个多少钱？", "pinyin": "Zhège duōshao qián?", "nghia": "Cái này bao nhiêu tiền?"}},
+  {"id": 13, "han": "几", "pinyin": "jǐ", "hanviet": "kỷ", "nghia": "mấy", "chu_de": "dai-tu", "phon": "幾", "vi_du": {"han": "你儿子几岁？", "pinyin": "Nǐ érzi jǐ suì?", "nghia": "Con trai bạn mấy tuổi?"}, "ghi_chu": "Dùng khi đoán con số nhỏ hơn mười; đứng sau 几 thường là một lượng từ."},
+  {"id": 14, "han": "怎么", "pinyin": "zěnme", "hanviet": "chẩm ma", "nghia": "thế nào, làm sao (hỏi cách làm)", "chu_de": "dai-tu", "phon": "怎麼", "vi_du": {"han": "这个字怎么读？", "pinyin": "Zhège zì zěnme dú?", "nghia": "Chữ này đọc thế nào?"}},
+  {"id": 15, "han": "怎么样", "pinyin": "zěnmeyàng", "hanviet": "chẩm ma dạng", "nghia": "như thế nào, ra sao (hỏi tình hình)", "chu_de": "dai-tu", "phon": "怎麼樣", "vi_du": {"han": "今天天气怎么样？", "pinyin": "Jīntiān tiānqì zěnmeyàng?", "nghia": "Thời tiết hôm nay thế nào?"}},
+  {"id": 16, "han": "一", "pinyin": "yī", "hanviet": "nhất", "nghia": "một", "chu_de": "so", "phon": "一", "vi_du": {"han": "我有一个儿子。", "pinyin": "Wǒ yǒu yí ge érzi.", "nghia": "Tôi có một người con trai."}, "ghi_chu": "Đổi thanh theo chữ đứng sau: xem mục biến điệu."},
+  {"id": 17, "han": "二", "pinyin": "èr", "hanviet": "nhị", "nghia": "hai", "chu_de": "so", "phon": "二", "vi_du": {"han": "今天二号。", "pinyin": "Jīntiān èr hào.", "nghia": "Hôm nay mùng hai."}, "ghi_chu": "Trước lượng từ dùng 两 liǎng: 两个人."},
+  {"id": 18, "han": "三", "pinyin": "sān", "hanviet": "tam", "nghia": "ba", "chu_de": "so", "phon": "三", "vi_du": {"han": "我家有三个人。", "pinyin": "Wǒ jiā yǒu sān ge rén.", "nghia": "Nhà tôi có ba người."}},
+  {"id": 19, "han": "四", "pinyin": "sì", "hanviet": "tứ", "nghia": "bốn", "chu_de": "so", "phon": "四", "vi_du": {"han": "现在四点。", "pinyin": "Xiànzài sì diǎn.", "nghia": "Bây giờ là bốn giờ."}},
+  {"id": 20, "han": "五", "pinyin": "wǔ", "hanviet": "ngũ", "nghia": "năm (số 5)", "chu_de": "so", "phon": "五", "vi_du": {"han": "今天星期五。", "pinyin": "Jīntiān xīngqīwǔ.", "nghia": "Hôm nay thứ sáu."}, "ghi_chu": "星期五 là ngày thứ năm trong tuần của người Trung Quốc, tức thứ sáu của ta."},
+  {"id": 21, "han": "六", "pinyin": "liù", "hanviet": "lục", "nghia": "sáu", "chu_de": "so", "phon": "六", "vi_du": {"han": "他有六本书。", "pinyin": "Tā yǒu liù běn shū.", "nghia": "Anh ấy có sáu quyển sách."}},
+  {"id": 22, "han": "七", "pinyin": "qī", "hanviet": "thất", "nghia": "bảy", "chu_de": "so", "phon": "七", "vi_du": {"han": "我女儿七岁。", "pinyin": "Wǒ nǚ'ér qī suì.", "nghia": "Con gái tôi bảy tuổi."}},
+  {"id": 23, "han": "八", "pinyin": "bā", "hanviet": "bát", "nghia": "tám", "chu_de": "so", "phon": "八", "vi_du": {"han": "现在八点。", "pinyin": "Xiànzài bā diǎn.", "nghia": "Bây giờ là tám giờ."}},
+  {"id": 24, "han": "九", "pinyin": "jiǔ", "hanviet": "cửu", "nghia": "chín", "chu_de": "so", "phon": "九", "vi_du": {"han": "今天九月九号。", "pinyin": "Jīntiān jiǔ yuè jiǔ hào.", "nghia": "Hôm nay là ngày 9 tháng 9."}},
+  {"id": 25, "han": "十", "pinyin": "shí", "hanviet": "thập", "nghia": "mười", "chu_de": "so", "phon": "十", "vi_du": {"han": "这个十块钱。", "pinyin": "Zhège shí kuài qián.", "nghia": "Cái này mười tệ."}},
+  {"id": 26, "han": "个", "pinyin": "gè", "hanviet": "cá", "nghia": "cái, người (lượng từ dùng chung)", "chu_de": "so", "phon": "個", "vi_du": {"han": "我有三个朋友。", "pinyin": "Wǒ yǒu sān ge péngyou.", "nghia": "Tôi có ba người bạn."}, "ghi_chu": "Làm lượng từ thường đọc nhẹ: ge."},
+  {"id": 27, "han": "本", "pinyin": "běn", "hanviet": "bản", "nghia": "quyển, cuốn (lượng từ của sách)", "chu_de": "so", "phon": "本", "vi_du": {"han": "我买一本书。", "pinyin": "Wǒ mǎi yì běn shū.", "nghia": "Tôi mua một quyển sách."}},
+  {"id": 28, "han": "些", "pinyin": "xiē", "hanviet": "ta", "nghia": "một số, vài, những", "chu_de": "so", "phon": "些", "vi_du": {"han": "这些都是我的。", "pinyin": "Zhèxiē dōu shì wǒ de.", "nghia": "Những cái này đều là của tôi."}},
+  {"id": 29, "han": "块", "pinyin": "kuài", "hanviet": "khối", "nghia": "đồng, tệ (tiền, cách nói thường ngày); miếng", "chu_de": "so", "phon": "塊", "vi_du": {"han": "苹果三块钱。", "pinyin": "Píngguǒ sān kuài qián.", "nghia": "Táo giá ba tệ."}, "ghi_chu": "Trên giấy tờ viết 元 yuán."},
+  {"id": 30, "han": "岁", "pinyin": "suì", "hanviet": "tuế", "nghia": "tuổi", "chu_de": "so", "phon": "歲", "vi_du": {"han": "我儿子五岁。", "pinyin": "Wǒ érzi wǔ suì.", "nghia": "Con trai tôi năm tuổi."}, "ghi_chu": "Nói tuổi không cần 是."},
+  {"id": 31, "han": "一点儿", "pinyin": "yìdiǎnr", "hanviet": "nhất điểm nhi", "nghia": "một chút, một ít", "chu_de": "so", "phon": "一點兒", "vi_du": {"han": "我会说一点儿汉语。", "pinyin": "Wǒ huì shuō yìdiǎnr Hànyǔ.", "nghia": "Tôi biết nói một chút tiếng Trung."}},
+  {"id": 32, "han": "今天", "pinyin": "jīntiān", "hanviet": "kim thiên", "nghia": "hôm nay", "chu_de": "thoi-gian", "phon": "今天", "vi_du": {"han": "今天很热。", "pinyin": "Jīntiān hěn rè.", "nghia": "Hôm nay rất nóng."}},
+  {"id": 33, "han": "明天", "pinyin": "míngtiān", "hanviet": "minh thiên", "nghia": "ngày mai", "chu_de": "thoi-gian", "phon": "明天", "vi_du": {"han": "明天见！", "pinyin": "Míngtiān jiàn!", "nghia": "Mai gặp nhé!"}},
+  {"id": 34, "han": "昨天", "pinyin": "zuótiān", "hanviet": "tạc thiên", "nghia": "hôm qua", "chu_de": "thoi-gian", "phon": "昨天", "vi_du": {"han": "昨天下雨了。", "pinyin": "Zuótiān xià yǔ le.", "nghia": "Hôm qua trời mưa."}},
+  {"id": 35, "han": "上午", "pinyin": "shàngwǔ", "hanviet": "thượng ngọ", "nghia": "buổi sáng", "chu_de": "thoi-gian", "phon": "上午", "vi_du": {"han": "我上午去学校。", "pinyin": "Wǒ shàngwǔ qù xuéxiào.", "nghia": "Buổi sáng tôi đến trường."}},
+  {"id": 36, "han": "中午", "pinyin": "zhōngwǔ", "hanviet": "trung ngọ", "nghia": "buổi trưa", "chu_de": "thoi-gian", "phon": "中午", "vi_du": {"han": "中午我们吃米饭。", "pinyin": "Zhōngwǔ wǒmen chī mǐfàn.", "nghia": "Buổi trưa chúng tôi ăn cơm."}},
+  {"id": 37, "han": "下午", "pinyin": "xiàwǔ", "hanviet": "hạ ngọ", "nghia": "buổi chiều", "chu_de": "thoi-gian", "phon": "下午", "vi_du": {"han": "下午我在家。", "pinyin": "Xiàwǔ wǒ zài jiā.", "nghia": "Buổi chiều tôi ở nhà."}},
+  {"id": 38, "han": "年", "pinyin": "nián", "hanviet": "niên", "nghia": "năm (thời gian)", "chu_de": "thoi-gian", "phon": "年", "vi_du": {"han": "我在中国住了三年。", "pinyin": "Wǒ zài Zhōngguó zhùle sān nián.", "nghia": "Tôi đã sống ở Trung Quốc ba năm."}},
+  {"id": 39, "han": "月", "pinyin": "yuè", "hanviet": "nguyệt", "nghia": "tháng", "chu_de": "thoi-gian", "phon": "月", "vi_du": {"han": "现在是十月。", "pinyin": "Xiànzài shì shí yuè.", "nghia": "Bây giờ là tháng mười."}},
+  {"id": 40, "han": "号", "pinyin": "hào", "hanviet": "hiệu", "nghia": "ngày (trong tháng); số", "chu_de": "thoi-gian", "phon": "號", "vi_du": {"han": "今天几号？", "pinyin": "Jīntiān jǐ hào?", "nghia": "Hôm nay ngày mấy?"}, "ghi_chu": "Văn viết dùng 日 rì."},
+  {"id": 41, "han": "星期", "pinyin": "xīngqī", "hanviet": "tinh kỳ", "nghia": "tuần; thứ (trong tuần)", "chu_de": "thoi-gian", "phon": "星期", "vi_du": {"han": "今天星期几？", "pinyin": "Jīntiān xīngqī jǐ?", "nghia": "Hôm nay thứ mấy?"}},
+  {"id": 42, "han": "点", "pinyin": "diǎn", "hanviet": "điểm", "nghia": "giờ (trên đồng hồ)", "chu_de": "thoi-gian", "phon": "點", "vi_du": {"han": "现在几点？", "pinyin": "Xiànzài jǐ diǎn?", "nghia": "Bây giờ mấy giờ?"}},
+  {"id": 43, "han": "分钟", "pinyin": "fēnzhōng", "hanviet": "phân chung", "nghia": "phút", "chu_de": "thoi-gian", "phon": "分鐘", "vi_du": {"han": "我坐了十分钟。", "pinyin": "Wǒ zuòle shí fēnzhōng.", "nghia": "Tôi đã ngồi mười phút."}},
+  {"id": 44, "han": "现在", "pinyin": "xiànzài", "hanviet": "hiện tại", "nghia": "bây giờ", "chu_de": "thoi-gian", "phon": "現在", "vi_du": {"han": "你现在在哪儿？", "pinyin": "Nǐ xiànzài zài nǎr?", "nghia": "Bây giờ bạn ở đâu?"}},
+  {"id": 45, "han": "时候", "pinyin": "shíhou", "hanviet": "thời hậu", "nghia": "lúc, khi", "chu_de": "thoi-gian", "phon": "時候", "vi_du": {"han": "你什么时候回家？", "pinyin": "Nǐ shénme shíhou huí jiā?", "nghia": "Khi nào bạn về nhà?"}},
+  {"id": 46, "han": "人", "pinyin": "rén", "hanviet": "nhân", "nghia": "người", "chu_de": "nguoi", "phon": "人", "vi_du": {"han": "他是中国人。", "pinyin": "Tā shì Zhōngguó rén.", "nghia": "Anh ấy là người Trung Quốc."}},
+  {"id": 47, "han": "爸爸", "pinyin": "bàba", "hanviet": "ba ba", "nghia": "bố, ba", "chu_de": "nguoi", "phon": "爸爸", "vi_du": {"han": "我爸爸是医生。", "pinyin": "Wǒ bàba shì yīshēng.", "nghia": "Bố tôi là bác sĩ."}},
+  {"id": 48, "han": "妈妈", "pinyin": "māma", "hanviet": "ma ma", "nghia": "mẹ, má", "chu_de": "nguoi", "phon": "媽媽", "vi_du": {"han": "妈妈在家。", "pinyin": "Māma zài jiā.", "nghia": "Mẹ ở nhà."}},
+  {"id": 49, "han": "儿子", "pinyin": "érzi", "hanviet": "nhi tử", "nghia": "con trai", "chu_de": "nguoi", "phon": "兒子", "vi_du": {"han": "他儿子很高兴。", "pinyin": "Tā érzi hěn gāoxìng.", "nghia": "Con trai anh ấy rất vui."}},
+  {"id": 50, "han": "女儿", "pinyin": "nǚ'ér", "hanviet": "nữ nhi", "nghia": "con gái", "chu_de": "nguoi", "phon": "女兒", "vi_du": {"han": "她女儿很漂亮。", "pinyin": "Tā nǚ'ér hěn piàoliang.", "nghia": "Con gái cô ấy rất xinh."}},
+  {"id": 51, "han": "朋友", "pinyin": "péngyou", "hanviet": "bằng hữu", "nghia": "bạn, bạn bè", "chu_de": "nguoi", "phon": "朋友", "vi_du": {"han": "他是我的好朋友。", "pinyin": "Tā shì wǒ de hǎo péngyou.", "nghia": "Anh ấy là bạn tốt của tôi."}},
+  {"id": 52, "han": "老师", "pinyin": "lǎoshī", "hanviet": "lão sư", "nghia": "thầy giáo, cô giáo", "chu_de": "nguoi", "phon": "老師", "vi_du": {"han": "老师好！", "pinyin": "Lǎoshī hǎo!", "nghia": "Em chào thầy (cô)!"}},
+  {"id": 53, "han": "学生", "pinyin": "xuésheng", "hanviet": "học sinh", "nghia": "học sinh, sinh viên", "chu_de": "nguoi", "phon": "學生", "vi_du": {"han": "我们都是学生。", "pinyin": "Wǒmen dōu shì xuésheng.", "nghia": "Chúng tôi đều là học sinh."}},
+  {"id": 54, "han": "同学", "pinyin": "tóngxué", "hanviet": "đồng học", "nghia": "bạn học", "chu_de": "nguoi", "phon": "同學", "vi_du": {"han": "他是我同学。", "pinyin": "Tā shì wǒ tóngxué.", "nghia": "Cậu ấy là bạn học của tôi."}},
+  {"id": 55, "han": "医生", "pinyin": "yīshēng", "hanviet": "y sinh", "nghia": "bác sĩ", "chu_de": "nguoi", "phon": "醫生", "vi_du": {"han": "我想做医生。", "pinyin": "Wǒ xiǎng zuò yīshēng.", "nghia": "Tôi muốn làm bác sĩ."}},
+  {"id": 56, "han": "先生", "pinyin": "xiānsheng", "hanviet": "tiên sinh", "nghia": "ông, ngài (xưng hô); chồng", "chu_de": "nguoi", "phon": "先生", "vi_du": {"han": "王先生在吗？", "pinyin": "Wáng xiānsheng zài ma?", "nghia": "Ông Vương có ở đây không?"}, "ghi_chu": "Đặt sau họ: 王先生 là ông Vương."},
+  {"id": 57, "han": "小姐", "pinyin": "xiǎojie", "hanviet": "tiểu thư", "nghia": "cô (xưng hô với phụ nữ trẻ)", "chu_de": "nguoi", "phon": "小姐", "vi_du": {"han": "李小姐是我同学。", "pinyin": "Lǐ xiǎojie shì wǒ tóngxué.", "nghia": "Cô Lý là bạn học của tôi."}, "ghi_chu": "Nên gọi kèm họ; gọi trống không ở một số nơi bị coi là thiếu lịch sự."},
+  {"id": 58, "han": "家", "pinyin": "jiā", "hanviet": "gia", "nghia": "nhà, gia đình", "chu_de": "noi-chon", "phon": "家", "vi_du": {"han": "我家在北京。", "pinyin": "Wǒ jiā zài Běijīng.", "nghia": "Nhà tôi ở Bắc Kinh."}},
+  {"id": 59, "han": "学校", "pinyin": "xuéxiào", "hanviet": "học hiệu", "nghia": "trường học", "chu_de": "noi-chon", "phon": "學校", "vi_du": {"han": "我们学校很大。", "pinyin": "Wǒmen xuéxiào hěn dà.", "nghia": "Trường chúng tôi rất lớn."}},
+  {"id": 60, "han": "商店", "pinyin": "shāngdiàn", "hanviet": "thương điếm", "nghia": "cửa hàng", "chu_de": "noi-chon", "phon": "商店", "vi_du": {"han": "我去商店买东西。", "pinyin": "Wǒ qù shāngdiàn mǎi dōngxi.", "nghia": "Tôi đi cửa hàng mua đồ."}},
+  {"id": 61, "han": "医院", "pinyin": "yīyuàn", "hanviet": "y viện", "nghia": "bệnh viện", "chu_de": "noi-chon", "phon": "醫院", "vi_du": {"han": "他在医院工作。", "pinyin": "Tā zài yīyuàn gōngzuò.", "nghia": "Anh ấy làm việc ở bệnh viện."}},
+  {"id": 62, "han": "饭店", "pinyin": "fàndiàn", "hanviet": "phạn điếm", "nghia": "nhà hàng; khách sạn", "chu_de": "noi-chon", "phon": "飯店", "vi_du": {"han": "我们去饭店吃饭。", "pinyin": "Wǒmen qù fàndiàn chī fàn.", "nghia": "Chúng tôi đi nhà hàng ăn cơm."}},
+  {"id": 63, "han": "中国", "pinyin": "Zhōngguó", "hanviet": "Trung Quốc", "nghia": "Trung Quốc", "chu_de": "noi-chon", "phon": "中國", "vi_du": {"han": "我想去中国。", "pinyin": "Wǒ xiǎng qù Zhōngguó.", "nghia": "Tôi muốn đi Trung Quốc."}},
+  {"id": 64, "han": "北京", "pinyin": "Běijīng", "hanviet": "Bắc Kinh", "nghia": "Bắc Kinh", "chu_de": "noi-chon", "phon": "北京", "vi_du": {"han": "北京很冷。", "pinyin": "Běijīng hěn lěng.", "nghia": "Bắc Kinh rất lạnh."}},
+  {"id": 65, "han": "上", "pinyin": "shàng", "hanviet": "thượng", "nghia": "trên; lên", "chu_de": "noi-chon", "phon": "上", "vi_du": {"han": "书在桌子上。", "pinyin": "Shū zài zhuōzi shang.", "nghia": "Sách ở trên bàn."}, "ghi_chu": "Đứng sau danh từ để chỉ vị trí thì thường đọc nhẹ: shang."},
+  {"id": 66, "han": "下", "pinyin": "xià", "hanviet": "hạ", "nghia": "dưới; xuống", "chu_de": "noi-chon", "phon": "下", "vi_du": {"han": "猫在椅子下面。", "pinyin": "Māo zài yǐzi xiàmiàn.", "nghia": "Con mèo ở dưới ghế."}},
+  {"id": 67, "han": "里", "pinyin": "lǐ", "hanviet": "lý", "nghia": "trong, bên trong", "chu_de": "noi-chon", "phon": "裡", "vi_du": {"han": "学校里有一个商店。", "pinyin": "Xuéxiào li yǒu yí ge shāngdiàn.", "nghia": "Trong trường có một cửa hàng."}, "ghi_chu": "Đứng sau danh từ thường đọc nhẹ: li."},
+  {"id": 68, "han": "前面", "pinyin": "qiánmiàn", "hanviet": "tiền diện", "nghia": "phía trước", "chu_de": "noi-chon", "phon": "前面", "vi_du": {"han": "我家前面有一个医院。", "pinyin": "Wǒ jiā qiánmiàn yǒu yí ge yīyuàn.", "nghia": "Trước nhà tôi có một bệnh viện."}, "ghi_chu": "面 ở đây cũng hay đọc nhẹ: qiánmian."},
+  {"id": 69, "han": "后面", "pinyin": "hòumian", "hanviet": "hậu diện", "nghia": "phía sau", "chu_de": "noi-chon", "phon": "后面", "vi_du": {"han": "医院在学校后面。", "pinyin": "Yīyuàn zài xuéxiào hòumian.", "nghia": "Bệnh viện ở phía sau trường."}, "ghi_chu": "Cũng gặp cách ghi hòumiàn."},
+  {"id": 70, "han": "吃", "pinyin": "chī", "hanviet": "ngật", "nghia": "ăn", "chu_de": "an-uong", "phon": "吃", "vi_du": {"han": "你吃什么？", "pinyin": "Nǐ chī shénme?", "nghia": "Bạn ăn gì?"}},
+  {"id": 71, "han": "喝", "pinyin": "hē", "hanviet": "hát", "nghia": "uống", "chu_de": "an-uong", "phon": "喝", "vi_du": {"han": "我想喝水。", "pinyin": "Wǒ xiǎng hē shuǐ.", "nghia": "Tôi muốn uống nước."}},
+  {"id": 72, "han": "菜", "pinyin": "cài", "hanviet": "thái", "nghia": "rau; món ăn", "chu_de": "an-uong", "phon": "菜", "vi_du": {"han": "这个菜很好吃。", "pinyin": "Zhège cài hěn hǎochī.", "nghia": "Món này rất ngon."}},
+  {"id": 73, "han": "茶", "pinyin": "chá", "hanviet": "trà", "nghia": "trà, chè", "chu_de": "an-uong", "phon": "茶", "vi_du": {"han": "中国人喜欢喝茶。", "pinyin": "Zhōngguó rén xǐhuan hē chá.", "nghia": "Người Trung Quốc thích uống trà."}},
+  {"id": 74, "han": "水", "pinyin": "shuǐ", "hanviet": "thủy", "nghia": "nước", "chu_de": "an-uong", "phon": "水", "vi_du": {"han": "杯子里没有水了。", "pinyin": "Bēizi li méiyǒu shuǐ le.", "nghia": "Trong cốc hết nước rồi."}},
+  {"id": 75, "han": "米饭", "pinyin": "mǐfàn", "hanviet": "mễ phạn", "nghia": "cơm (gạo đã nấu)", "chu_de": "an-uong", "phon": "米飯", "vi_du": {"han": "我爱吃米饭。", "pinyin": "Wǒ ài chī mǐfàn.", "nghia": "Tôi thích ăn cơm."}},
+  {"id": 76, "han": "水果", "pinyin": "shuǐguǒ", "hanviet": "thủy quả", "nghia": "hoa quả, trái cây", "chu_de": "an-uong", "phon": "水果", "vi_du": {"han": "我喜欢吃水果。", "pinyin": "Wǒ xǐhuan chī shuǐguǒ.", "nghia": "Tôi thích ăn hoa quả."}},
+  {"id": 77, "han": "苹果", "pinyin": "píngguǒ", "hanviet": "bình quả", "nghia": "quả táo", "chu_de": "an-uong", "phon": "蘋果", "vi_du": {"han": "我买了三个苹果。", "pinyin": "Wǒ mǎile sān ge píngguǒ.", "nghia": "Tôi đã mua ba quả táo."}},
+  {"id": 78, "han": "杯子", "pinyin": "bēizi", "hanviet": "bôi tử", "nghia": "cái cốc, cái ly", "chu_de": "an-uong", "phon": "杯子", "vi_du": {"han": "这个杯子是我的。", "pinyin": "Zhège bēizi shì wǒ de.", "nghia": "Cái cốc này là của tôi."}},
+  {"id": 79, "han": "东西", "pinyin": "dōngxi", "hanviet": "đông tây", "nghia": "đồ, đồ vật", "chu_de": "do-vat", "phon": "東西", "vi_du": {"han": "你想买什么东西？", "pinyin": "Nǐ xiǎng mǎi shénme dōngxi?", "nghia": "Bạn muốn mua đồ gì?"}, "ghi_chu": "Đọc dōngxī (đủ thanh) thì mới là hướng đông và hướng tây."},
+  {"id": 80, "han": "书", "pinyin": "shū", "hanviet": "thư", "nghia": "sách", "chu_de": "do-vat", "phon": "書", "vi_du": {"han": "这本书很好。", "pinyin": "Zhè běn shū hěn hǎo.", "nghia": "Quyển sách này rất hay."}},
+  {"id": 81, "han": "桌子", "pinyin": "zhuōzi", "hanviet": "trác tử", "nghia": "cái bàn", "chu_de": "do-vat", "phon": "桌子", "vi_du": {"han": "桌子上有一本书。", "pinyin": "Zhuōzi shang yǒu yì běn shū.", "nghia": "Trên bàn có một quyển sách."}},
+  {"id": 82, "han": "椅子", "pinyin": "yǐzi", "hanviet": "ỷ tử", "nghia": "cái ghế", "chu_de": "do-vat", "phon": "椅子", "vi_du": {"han": "椅子在桌子前面。", "pinyin": "Yǐzi zài zhuōzi qiánmiàn.", "nghia": "Cái ghế ở phía trước cái bàn."}},
+  {"id": 83, "han": "衣服", "pinyin": "yīfu", "hanviet": "y phục", "nghia": "quần áo", "chu_de": "do-vat", "phon": "衣服", "vi_du": {"han": "我想买衣服。", "pinyin": "Wǒ xiǎng mǎi yīfu.", "nghia": "Tôi muốn mua quần áo."}},
+  {"id": 84, "han": "电脑", "pinyin": "diànnǎo", "hanviet": "điện não", "nghia": "máy vi tính", "chu_de": "do-vat", "phon": "電腦", "vi_du": {"han": "这是我的电脑。", "pinyin": "Zhè shì wǒ de diànnǎo.", "nghia": "Đây là máy tính của tôi."}},
+  {"id": 85, "han": "电视", "pinyin": "diànshì", "hanviet": "điện thị", "nghia": "ti vi, truyền hình", "chu_de": "do-vat", "phon": "電視", "vi_du": {"han": "爸爸在看电视。", "pinyin": "Bàba zài kàn diànshì.", "nghia": "Bố đang xem ti vi."}},
+  {"id": 86, "han": "电影", "pinyin": "diànyǐng", "hanviet": "điện ảnh", "nghia": "phim, điện ảnh", "chu_de": "do-vat", "phon": "電影", "vi_du": {"han": "我们去看电影。", "pinyin": "Wǒmen qù kàn diànyǐng.", "nghia": "Chúng tôi đi xem phim."}},
+  {"id": 87, "han": "飞机", "pinyin": "fēijī", "hanviet": "phi cơ", "nghia": "máy bay", "chu_de": "do-vat", "phon": "飛機", "vi_du": {"han": "我坐飞机去北京。", "pinyin": "Wǒ zuò fēijī qù Běijīng.", "nghia": "Tôi đi máy bay đến Bắc Kinh."}},
+  {"id": 88, "han": "出租车", "pinyin": "chūzūchē", "hanviet": "xuất tô xa", "nghia": "xe taxi", "chu_de": "do-vat", "phon": "出租車", "vi_du": {"han": "我们坐出租车去。", "pinyin": "Wǒmen zuò chūzūchē qù.", "nghia": "Chúng tôi đi bằng taxi."}},
+  {"id": 89, "han": "钱", "pinyin": "qián", "hanviet": "tiền", "nghia": "tiền", "chu_de": "do-vat", "phon": "錢", "vi_du": {"han": "我没有钱。", "pinyin": "Wǒ méiyǒu qián.", "nghia": "Tôi không có tiền."}},
+  {"id": 90, "han": "猫", "pinyin": "māo", "hanviet": "miêu", "nghia": "con mèo", "chu_de": "do-vat", "phon": "貓", "vi_du": {"han": "那是谁的猫？", "pinyin": "Nà shì shéi de māo?", "nghia": "Kia là mèo của ai?"}},
+  {"id": 91, "han": "狗", "pinyin": "gǒu", "hanviet": "cẩu", "nghia": "con chó", "chu_de": "do-vat", "phon": "狗", "vi_du": {"han": "小狗在哪儿？", "pinyin": "Xiǎo gǒu zài nǎr?", "nghia": "Con chó con ở đâu?"}},
+  {"id": 92, "han": "汉语", "pinyin": "Hànyǔ", "hanviet": "Hán ngữ", "nghia": "tiếng Trung, tiếng Hán", "chu_de": "hoc", "phon": "漢語", "vi_du": {"han": "我学习汉语。", "pinyin": "Wǒ xuéxí Hànyǔ.", "nghia": "Tôi học tiếng Trung."}},
+  {"id": 93, "han": "字", "pinyin": "zì", "hanviet": "tự", "nghia": "chữ", "chu_de": "hoc", "phon": "字", "vi_du": {"han": "这个字我不认识。", "pinyin": "Zhège zì wǒ bú rènshi.", "nghia": "Chữ này tôi không biết."}},
+  {"id": 94, "han": "名字", "pinyin": "míngzi", "hanviet": "danh tự", "nghia": "tên", "chu_de": "hoc", "phon": "名字", "vi_du": {"han": "这是我的名字。", "pinyin": "Zhè shì wǒ de míngzi.", "nghia": "Đây là tên của tôi."}},
+  {"id": 95, "han": "读", "pinyin": "dú", "hanviet": "độc", "nghia": "đọc (thành tiếng); học (ở trường)", "chu_de": "hoc", "phon": "讀", "vi_du": {"han": "我喜欢读书。", "pinyin": "Wǒ xǐhuan dú shū.", "nghia": "Tôi thích đọc sách."}},
+  {"id": 96, "han": "写", "pinyin": "xiě", "hanviet": "tả", "nghia": "viết", "chu_de": "hoc", "phon": "寫", "vi_du": {"han": "你会写汉字吗？", "pinyin": "Nǐ huì xiě Hànzì ma?", "nghia": "Bạn biết viết chữ Hán không?"}},
+  {"id": 97, "han": "听", "pinyin": "tīng", "hanviet": "thính", "nghia": "nghe", "chu_de": "hoc", "phon": "聽", "vi_du": {"han": "请听我说。", "pinyin": "Qǐng tīng wǒ shuō.", "nghia": "Xin hãy nghe tôi nói."}},
+  {"id": 98, "han": "说", "pinyin": "shuō", "hanviet": "thuyết", "nghia": "nói", "chu_de": "hoc", "phon": "說", "vi_du": {"han": "他会说汉语。", "pinyin": "Tā huì shuō Hànyǔ.", "nghia": "Anh ấy biết nói tiếng Trung."}},
+  {"id": 99, "han": "学习", "pinyin": "xuéxí", "hanviet": "học tập", "nghia": "học, học tập", "chu_de": "hoc", "phon": "學習", "vi_du": {"han": "我在北京学习。", "pinyin": "Wǒ zài Běijīng xuéxí.", "nghia": "Tôi học ở Bắc Kinh."}},
+  {"id": 100, "han": "来", "pinyin": "lái", "hanviet": "lai", "nghia": "đến, tới", "chu_de": "hoat-dong", "phon": "來", "vi_du": {"han": "请你明天来我家。", "pinyin": "Qǐng nǐ míngtiān lái wǒ jiā.", "nghia": "Mời bạn ngày mai đến nhà tôi."}},
+  {"id": 101, "han": "去", "pinyin": "qù", "hanviet": "khứ", "nghia": "đi (tới một nơi)", "chu_de": "hoat-dong", "phon": "去", "vi_du": {"han": "我明天去北京。", "pinyin": "Wǒ míngtiān qù Běijīng.", "nghia": "Ngày mai tôi đi Bắc Kinh."}},
+  {"id": 102, "han": "回", "pinyin": "huí", "hanviet": "hồi", "nghia": "về, trở về", "chu_de": "hoat-dong", "phon": "回", "vi_du": {"han": "我下午回家。", "pinyin": "Wǒ xiàwǔ huí jiā.", "nghia": "Buổi chiều tôi về nhà."}},
+  {"id": 103, "han": "看", "pinyin": "kàn", "hanviet": "khán", "nghia": "nhìn, xem; đọc (bằng mắt)", "chu_de": "hoat-dong", "phon": "看", "vi_du": {"han": "我在看书。", "pinyin": "Wǒ zài kàn shū.", "nghia": "Tôi đang đọc sách."}},
+  {"id": 104, "han": "看见", "pinyin": "kànjiàn", "hanviet": "khán kiến", "nghia": "nhìn thấy", "chu_de": "hoat-dong", "phon": "看見", "vi_du": {"han": "我看见他了。", "pinyin": "Wǒ kànjiàn tā le.", "nghia": "Tôi nhìn thấy anh ấy rồi."}},
+  {"id": 105, "han": "买", "pinyin": "mǎi", "hanviet": "mãi", "nghia": "mua", "chu_de": "hoat-dong", "phon": "買", "vi_du": {"han": "我想买一个杯子。", "pinyin": "Wǒ xiǎng mǎi yí ge bēizi.", "nghia": "Tôi muốn mua một cái cốc."}, "ghi_chu": "Đừng lẫn với 卖 mài (bán): khác thanh, nghĩa ngược nhau."},
+  {"id": 106, "han": "开", "pinyin": "kāi", "hanviet": "khai", "nghia": "mở; lái (xe)", "chu_de": "hoat-dong", "phon": "開", "vi_du": {"han": "他会开车。", "pinyin": "Tā huì kāi chē.", "nghia": "Anh ấy biết lái xe."}},
+  {"id": 107, "han": "坐", "pinyin": "zuò", "hanviet": "tọa", "nghia": "ngồi; đi (bằng xe, tàu, máy bay)", "chu_de": "hoat-dong", "phon": "坐", "vi_du": {"han": "请坐。", "pinyin": "Qǐng zuò.", "nghia": "Mời ngồi."}},
+  {"id": 108, "han": "住", "pinyin": "zhù", "hanviet": "trú", "nghia": "ở, sống (tại một nơi)", "chu_de": "hoat-dong", "phon": "住", "vi_du": {"han": "我住在北京。", "pinyin": "Wǒ zhù zài Běijīng.", "nghia": "Tôi sống ở Bắc Kinh."}},
+  {"id": 109, "han": "做", "pinyin": "zuò", "hanviet": "tố", "nghia": "làm", "chu_de": "hoat-dong", "phon": "做", "vi_du": {"han": "你在做什么？", "pinyin": "Nǐ zài zuò shénme?", "nghia": "Bạn đang làm gì?"}, "ghi_chu": "Đọc giống hệt 坐."},
+  {"id": 110, "han": "工作", "pinyin": "gōngzuò", "hanviet": "công tác", "nghia": "làm việc; công việc", "chu_de": "hoat-dong", "phon": "工作", "vi_du": {"han": "我在学校工作。", "pinyin": "Wǒ zài xuéxiào gōngzuò.", "nghia": "Tôi làm việc ở trường."}},
+  {"id": 111, "han": "打电话", "pinyin": "dǎ diànhuà", "hanviet": "đả điện thoại", "nghia": "gọi điện thoại", "chu_de": "hoat-dong", "phon": "打電話", "vi_du": {"han": "他在打电话。", "pinyin": "Tā zài dǎ diànhuà.", "nghia": "Anh ấy đang gọi điện thoại."}},
+  {"id": 112, "han": "睡觉", "pinyin": "shuì jiào", "hanviet": "thụy giác", "nghia": "ngủ", "chu_de": "hoat-dong", "phon": "睡覺", "vi_du": {"han": "我儿子在睡觉。", "pinyin": "Wǒ érzi zài shuì jiào.", "nghia": "Con trai tôi đang ngủ."}, "ghi_chu": "Chữ 觉 khi đọc jiào (giấc ngủ) còn có âm Hán-Việt riêng là giáo; quen gọi cả từ là thụy giác."},
+  {"id": 113, "han": "是", "pinyin": "shì", "hanviet": "thị", "nghia": "là", "chu_de": "dong-tu-nen", "phon": "是", "vi_du": {"han": "我不是老师。", "pinyin": "Wǒ bú shì lǎoshī.", "nghia": "Tôi không phải là giáo viên."}},
+  {"id": 114, "han": "有", "pinyin": "yǒu", "hanviet": "hữu", "nghia": "có", "chu_de": "dong-tu-nen", "phon": "有", "vi_du": {"han": "你有电脑吗？", "pinyin": "Nǐ yǒu diànnǎo ma?", "nghia": "Bạn có máy tính không?"}},
+  {"id": 115, "han": "在", "pinyin": "zài", "hanviet": "tại", "nghia": "ở, tại; đang", "chu_de": "dong-tu-nen", "phon": "在", "vi_du": {"han": "他不在家。", "pinyin": "Tā bú zài jiā.", "nghia": "Anh ấy không ở nhà."}},
+  {"id": 116, "han": "叫", "pinyin": "jiào", "hanviet": "khiếu", "nghia": "tên là; gọi", "chu_de": "dong-tu-nen", "phon": "叫", "vi_du": {"han": "我叫小明。", "pinyin": "Wǒ jiào Xiǎo Míng.", "nghia": "Tôi tên là Tiểu Minh."}},
+  {"id": 117, "han": "没有", "pinyin": "méiyǒu", "hanviet": "một hữu", "nghia": "không có; chưa, đã không", "chu_de": "dong-tu-nen", "phon": "沒有", "vi_du": {"han": "他没有来。", "pinyin": "Tā méiyǒu lái.", "nghia": "Anh ấy đã không đến."}, "ghi_chu": "Thường nói gọn thành 没 méi."},
+  {"id": 118, "han": "想", "pinyin": "xiǎng", "hanviet": "tưởng", "nghia": "muốn; nghĩ; nhớ", "chu_de": "dong-tu-nen", "phon": "想", "vi_du": {"han": "我想回家。", "pinyin": "Wǒ xiǎng huí jiā.", "nghia": "Tôi muốn về nhà."}},
+  {"id": 119, "han": "会", "pinyin": "huì", "hanviet": "hội", "nghia": "biết (làm, nhờ học); sẽ", "chu_de": "dong-tu-nen", "phon": "會", "vi_du": {"han": "我不会做饭。", "pinyin": "Wǒ bú huì zuò fàn.", "nghia": "Tôi không biết nấu cơm."}},
+  {"id": 120, "han": "能", "pinyin": "néng", "hanviet": "năng", "nghia": "có thể (đủ sức, đủ điều kiện, được phép)", "chu_de": "dong-tu-nen", "phon": "能", "vi_du": {"han": "你明天能来吗？", "pinyin": "Nǐ míngtiān néng lái ma?", "nghia": "Ngày mai bạn đến được không?"}},
+  {"id": 121, "han": "爱", "pinyin": "ài", "hanviet": "ái", "nghia": "yêu; rất thích", "chu_de": "dong-tu-nen", "phon": "愛", "vi_du": {"han": "我爱我的家。", "pinyin": "Wǒ ài wǒ de jiā.", "nghia": "Tôi yêu gia đình tôi."}},
+  {"id": 122, "han": "喜欢", "pinyin": "xǐhuan", "hanviet": "hỷ hoan", "nghia": "thích", "chu_de": "dong-tu-nen", "phon": "喜歡", "vi_du": {"han": "你喜欢看什么电影？", "pinyin": "Nǐ xǐhuan kàn shénme diànyǐng?", "nghia": "Bạn thích xem phim gì?"}},
+  {"id": 123, "han": "认识", "pinyin": "rènshi", "hanviet": "nhận thức", "nghia": "quen, biết (người, chữ, đường)", "chu_de": "dong-tu-nen", "phon": "認識", "vi_du": {"han": "认识你很高兴。", "pinyin": "Rènshi nǐ hěn gāoxìng.", "nghia": "Rất vui được quen bạn."}},
+  {"id": 124, "han": "请", "pinyin": "qǐng", "hanviet": "thỉnh", "nghia": "mời; xin, làm ơn", "chu_de": "dong-tu-nen", "phon": "請", "vi_du": {"han": "请喝茶。", "pinyin": "Qǐng hē chá.", "nghia": "Mời uống trà."}},
+  {"id": 125, "han": "好", "pinyin": "hǎo", "hanviet": "hảo", "nghia": "tốt, hay, khỏe; được", "chu_de": "tinh-chat", "phon": "好", "vi_du": {"han": "你好吗？", "pinyin": "Nǐ hǎo ma?", "nghia": "Bạn khỏe không?"}},
+  {"id": 126, "han": "大", "pinyin": "dà", "hanviet": "đại", "nghia": "to, lớn", "chu_de": "tinh-chat", "phon": "大", "vi_du": {"han": "这个苹果很大。", "pinyin": "Zhège píngguǒ hěn dà.", "nghia": "Quả táo này rất to."}},
+  {"id": 127, "han": "小", "pinyin": "xiǎo", "hanviet": "tiểu", "nghia": "nhỏ, bé", "chu_de": "tinh-chat", "phon": "小", "vi_du": {"han": "我的家很小。", "pinyin": "Wǒ de jiā hěn xiǎo.", "nghia": "Nhà tôi rất nhỏ."}},
+  {"id": 128, "han": "多", "pinyin": "duō", "hanviet": "đa", "nghia": "nhiều", "chu_de": "tinh-chat", "phon": "多", "vi_du": {"han": "商店里人很多。", "pinyin": "Shāngdiàn li rén hěn duō.", "nghia": "Trong cửa hàng rất đông người."}},
+  {"id": 129, "han": "少", "pinyin": "shǎo", "hanviet": "thiểu", "nghia": "ít", "chu_de": "tinh-chat", "phon": "少", "vi_du": {"han": "今天学生很少。", "pinyin": "Jīntiān xuésheng hěn shǎo.", "nghia": "Hôm nay rất ít học sinh."}},
+  {"id": 130, "han": "冷", "pinyin": "lěng", "hanviet": "lãnh", "nghia": "lạnh", "chu_de": "tinh-chat", "phon": "冷", "vi_du": {"han": "今天太冷了。", "pinyin": "Jīntiān tài lěng le.", "nghia": "Hôm nay lạnh quá."}},
+  {"id": 131, "han": "热", "pinyin": "rè", "hanviet": "nhiệt", "nghia": "nóng", "chu_de": "tinh-chat", "phon": "熱", "vi_du": {"han": "今天不热。", "pinyin": "Jīntiān bú rè.", "nghia": "Hôm nay không nóng."}},
+  {"id": 132, "han": "高兴", "pinyin": "gāoxìng", "hanviet": "cao hứng", "nghia": "vui, vui mừng", "chu_de": "tinh-chat", "phon": "高興", "vi_du": {"han": "我今天很高兴。", "pinyin": "Wǒ jīntiān hěn gāoxìng.", "nghia": "Hôm nay tôi rất vui."}},
+  {"id": 133, "han": "漂亮", "pinyin": "piàoliang", "hanviet": "phiêu lượng", "nghia": "đẹp, xinh", "chu_de": "tinh-chat", "phon": "漂亮", "vi_du": {"han": "她的衣服很漂亮。", "pinyin": "Tā de yīfu hěn piàoliang.", "nghia": "Quần áo của cô ấy rất đẹp."}},
+  {"id": 134, "han": "很", "pinyin": "hěn", "hanviet": "ngận", "nghia": "rất", "chu_de": "tinh-chat", "phon": "很", "vi_du": {"han": "我很好。", "pinyin": "Wǒ hěn hǎo.", "nghia": "Tôi khỏe."}, "ghi_chu": "Trước tính từ, 很 nhiều khi chỉ để câu đứng vững, không nhấn mạnh."},
+  {"id": 135, "han": "太", "pinyin": "tài", "hanviet": "thái", "nghia": "quá, lắm", "chu_de": "tinh-chat", "phon": "太", "vi_du": {"han": "太好了！", "pinyin": "Tài hǎo le!", "nghia": "Tốt quá!"}, "ghi_chu": "Hay đi thành cặp 太……了."},
+  {"id": 136, "han": "都", "pinyin": "dōu", "hanviet": "đô", "nghia": "đều", "chu_de": "tinh-chat", "phon": "都", "vi_du": {"han": "我爸爸妈妈都是老师。", "pinyin": "Wǒ bàba māma dōu shì lǎoshī.", "nghia": "Bố mẹ tôi đều là giáo viên."}},
+  {"id": 137, "han": "不", "pinyin": "bù", "hanviet": "bất", "nghia": "không", "chu_de": "tinh-chat", "phon": "不", "vi_du": {"han": "我不喝茶。", "pinyin": "Wǒ bù hē chá.", "nghia": "Tôi không uống trà."}, "ghi_chu": "Trước thanh 4 đọc bú: 不是 bú shì."},
+  {"id": 138, "han": "天气", "pinyin": "tiānqì", "hanviet": "thiên khí", "nghia": "thời tiết", "chu_de": "tinh-chat", "phon": "天氣", "vi_du": {"han": "今天天气很好。", "pinyin": "Jīntiān tiānqì hěn hǎo.", "nghia": "Hôm nay thời tiết rất đẹp."}},
+  {"id": 139, "han": "下雨", "pinyin": "xià yǔ", "hanviet": "hạ vũ", "nghia": "mưa, trời mưa", "chu_de": "tinh-chat", "phon": "下雨", "vi_du": {"han": "明天会下雨吗？", "pinyin": "Míngtiān huì xià yǔ ma?", "nghia": "Ngày mai có mưa không?"}},
+  {"id": 140, "han": "的", "pinyin": "de", "hanviet": "đích", "nghia": "của (trợ từ nối phần bổ nghĩa với danh từ)", "chu_de": "hu-tu", "phon": "的", "vi_du": {"han": "这是老师的书。", "pinyin": "Zhè shì lǎoshī de shū.", "nghia": "Đây là sách của thầy giáo."}},
+  {"id": 141, "han": "了", "pinyin": "le", "hanviet": "liễu", "nghia": "rồi (trợ từ: việc đã xong hoặc tình hình đã đổi)", "chu_de": "hu-tu", "phon": "了", "vi_du": {"han": "我吃饭了。", "pinyin": "Wǒ chī fàn le.", "nghia": "Tôi ăn cơm rồi."}},
+  {"id": 142, "han": "吗", "pinyin": "ma", "hanviet": "ma", "nghia": "à, không (trợ từ cuối câu hỏi có hay không)", "chu_de": "hu-tu", "phon": "嗎", "vi_du": {"han": "你是学生吗？", "pinyin": "Nǐ shì xuésheng ma?", "nghia": "Bạn là học sinh phải không?"}},
+  {"id": 143, "han": "呢", "pinyin": "ne", "hanviet": "ni", "nghia": "còn ... thì sao (trợ từ hỏi lại)", "chu_de": "hu-tu", "phon": "呢", "vi_du": {"han": "我很好，你呢？", "pinyin": "Wǒ hěn hǎo, nǐ ne?", "nghia": "Tôi khỏe, còn bạn?"}},
+  {"id": 144, "han": "和", "pinyin": "hé", "hanviet": "hòa", "nghia": "và, với", "chu_de": "hu-tu", "phon": "和", "vi_du": {"han": "我和妈妈去商店。", "pinyin": "Wǒ hé māma qù shāngdiàn.", "nghia": "Tôi và mẹ đi cửa hàng."}, "ghi_chu": "Chỉ nối danh từ, không nối hai câu."},
+  {"id": 145, "han": "谢谢", "pinyin": "xièxie", "hanviet": "tạ tạ", "nghia": "cảm ơn", "chu_de": "hu-tu", "phon": "謝謝", "vi_du": {"han": "谢谢你！", "pinyin": "Xièxie nǐ!", "nghia": "Cảm ơn bạn!"}},
+  {"id": 146, "han": "不客气", "pinyin": "bú kèqi", "hanviet": "bất khách khí", "nghia": "không có gì (đáp lời cảm ơn)", "chu_de": "hu-tu", "phon": "不客氣", "vi_du": {"han": "谢谢你。不客气。", "pinyin": "Xièxie nǐ. Bú kèqi.", "nghia": "Cảm ơn bạn. Không có gì."}},
+  {"id": 147, "han": "对不起", "pinyin": "duìbuqǐ", "hanviet": "đối bất khởi", "nghia": "xin lỗi", "chu_de": "hu-tu", "phon": "對不起", "vi_du": {"han": "对不起，我不会说汉语。", "pinyin": "Duìbuqǐ, wǒ bú huì shuō Hànyǔ.", "nghia": "Xin lỗi, tôi không biết nói tiếng Trung."}},
+  {"id": 148, "han": "没关系", "pinyin": "méi guānxi", "hanviet": "một quan hệ", "nghia": "không sao, không hề gì", "chu_de": "hu-tu", "phon": "沒關系", "vi_du": {"han": "对不起。没关系。", "pinyin": "Duìbuqǐ. Méi guānxi.", "nghia": "Xin lỗi. Không sao."}},
+  {"id": 149, "han": "再见", "pinyin": "zàijiàn", "hanviet": "tái kiến", "nghia": "tạm biệt, hẹn gặp lại", "chu_de": "hu-tu", "phon": "再見", "vi_du": {"han": "老师，再见！", "pinyin": "Lǎoshī, zàijiàn!", "nghia": "Chào thầy (cô), hẹn gặp lại!"}},
+  {"id": 150, "han": "喂", "pinyin": "wèi", "hanviet": "uy", "nghia": "a lô (khi nghe điện thoại)", "chu_de": "hu-tu", "phon": "喂", "vi_du": {"han": "喂，你好！", "pinyin": "Wèi, nǐ hǎo!", "nghia": "A lô, xin chào!"}, "ghi_chu": "Khi nghe máy nhiều người đọc lên giọng: wéi."}
+],
+"thanh_mau": [
+  {"am": "b", "gan": "như \"p\" đọc không bật hơi (không phải \"b\" của tiếng Việt)", "vi_du": {"han": "爸爸", "pinyin": "bàba", "nghia": "bố"}},
+  {"am": "p", "gan": "\"p\" bật hơi mạnh", "vi_du": {"han": "朋友", "pinyin": "péngyou", "nghia": "bạn"}},
+  {"am": "m", "gan": "m", "vi_du": {"han": "妈妈", "pinyin": "māma", "nghia": "mẹ"}},
+  {"am": "f", "gan": "ph", "vi_du": {"han": "飞机", "pinyin": "fēijī", "nghia": "máy bay"}},
+  {"am": "d", "gan": "như \"t\" (không phải \"đ\")", "vi_du": {"han": "大", "pinyin": "dà", "nghia": "to"}},
+  {"am": "t", "gan": "th", "vi_du": {"han": "他", "pinyin": "tā", "nghia": "anh ấy"}},
+  {"am": "n", "gan": "n", "vi_du": {"han": "你", "pinyin": "nǐ", "nghia": "bạn"}},
+  {"am": "l", "gan": "l", "vi_du": {"han": "来", "pinyin": "lái", "nghia": "đến"}},
+  {"am": "g", "gan": "như \"c, k\" (không phải \"g\" của tiếng Việt)", "vi_du": {"han": "狗", "pinyin": "gǒu", "nghia": "chó"}},
+  {"am": "k", "gan": "\"k\" bật hơi mạnh; gần \"kh\" nhưng bật ra chứ không xát", "vi_du": {"han": "看", "pinyin": "kàn", "nghia": "xem"}},
+  {"am": "h", "gan": "giữa \"h\" và \"kh\", hơi ra từ cuống họng", "vi_du": {"han": "好", "pinyin": "hǎo", "nghia": "tốt"}},
+  {"am": "j", "gan": "gần \"ch\", mặt lưỡi áp lên vòm, môi bẹt, không bật hơi", "vi_du": {"han": "家", "pinyin": "jiā", "nghia": "nhà"}},
+  {"am": "q", "gan": "như j nhưng bật hơi mạnh", "vi_du": {"han": "七", "pinyin": "qī", "nghia": "bảy"}},
+  {"am": "x", "gan": "gần \"x\", mặt lưỡi áp lên vòm, môi bẹt", "vi_du": {"han": "小", "pinyin": "xiǎo", "nghia": "nhỏ"}},
+  {"am": "zh", "gan": "gần \"tr\", cong đầu lưỡi lên, không bật hơi", "vi_du": {"han": "这", "pinyin": "zhè", "nghia": "này"}},
+  {"am": "ch", "gan": "như zh nhưng bật hơi mạnh (không phải \"ch\" của tiếng Việt)", "vi_du": {"han": "吃", "pinyin": "chī", "nghia": "ăn"}},
+  {"am": "sh", "gan": "gần \"s\" đọc cong lưỡi", "vi_du": {"han": "是", "pinyin": "shì", "nghia": "là"}},
+  {"am": "r", "gan": "gần \"r\" cong lưỡi, không rung", "vi_du": {"han": "人", "pinyin": "rén", "nghia": "người"}},
+  {"am": "z", "gan": "gần \"ch\" nhưng đầu lưỡi chạm chân răng (như \"ts\"), không bật hơi", "vi_du": {"han": "在", "pinyin": "zài", "nghia": "ở"}},
+  {"am": "c", "gan": "như z nhưng bật hơi mạnh (không phải \"c, k\" của tiếng Việt)", "vi_du": {"han": "菜", "pinyin": "cài", "nghia": "rau"}},
+  {"am": "s", "gan": "x", "vi_du": {"han": "三", "pinyin": "sān", "nghia": "ba"}}
+],
+"van_mau": [
+  {"nhom": "Vần đơn", "am": "a", "gan": "a", "vi_du": {"han": "大", "pinyin": "dà", "nghia": "to"}},
+  {"nhom": "Vần đơn", "am": "o", "gan": "ô; sau b, p, m, f đọc gần \"ua\"", "vi_du": {"han": "摸", "pinyin": "mō", "nghia": "sờ"}},
+  {"nhom": "Vần đơn", "am": "e", "gan": "gần \"ưa\" đọc gọn, hoặc \"ơ\" khi đọc nhẹ", "vi_du": {"han": "喝", "pinyin": "hē", "nghia": "uống"}},
+  {"nhom": "Vần đơn", "am": "i", "gan": "i", "vi_du": {"han": "你", "pinyin": "nǐ", "nghia": "bạn"}},
+  {"nhom": "Vần đơn", "am": "u", "gan": "u", "vi_du": {"han": "书", "pinyin": "shū", "nghia": "sách"}},
+  {"nhom": "Vần đơn", "am": "ü", "gan": "gần \"uy\" đọc liền một âm: môi tròn như u, lưỡi như i", "vi_du": {"han": "女", "pinyin": "nǚ", "nghia": "nữ"}},
+  {"nhom": "Vần kép", "am": "ai", "gan": "ai", "vi_du": {"han": "爱", "pinyin": "ài", "nghia": "yêu"}},
+  {"nhom": "Vần kép", "am": "ei", "gan": "ây", "vi_du": {"han": "北", "pinyin": "běi", "nghia": "bắc"}},
+  {"nhom": "Vần kép", "am": "ao", "gan": "ao", "vi_du": {"han": "好", "pinyin": "hǎo", "nghia": "tốt"}},
+  {"nhom": "Vần kép", "am": "ou", "gan": "âu", "vi_du": {"han": "狗", "pinyin": "gǒu", "nghia": "chó"}},
+  {"nhom": "Vần mũi", "am": "an", "gan": "an", "vi_du": {"han": "三", "pinyin": "sān", "nghia": "ba"}},
+  {"nhom": "Vần mũi", "am": "en", "gan": "ân", "vi_du": {"han": "很", "pinyin": "hěn", "nghia": "rất"}},
+  {"nhom": "Vần mũi", "am": "ang", "gan": "ang", "vi_du": {"han": "上", "pinyin": "shàng", "nghia": "trên"}},
+  {"nhom": "Vần mũi", "am": "eng", "gan": "âng", "vi_du": {"han": "冷", "pinyin": "lěng", "nghia": "lạnh"}},
+  {"nhom": "Vần mũi", "am": "ong", "gan": "ung", "vi_du": {"han": "东", "pinyin": "dōng", "nghia": "đông"}},
+  {"nhom": "Vần cong lưỡi", "am": "er", "gan": "\"ơ\" rồi cong đầu lưỡi lên", "vi_du": {"han": "二", "pinyin": "èr", "nghia": "hai"}},
+  {"nhom": "Hàng i", "am": "ia", "gan": "i-a, đọc lướt chữ i", "vi_du": {"han": "家", "pinyin": "jiā", "nghia": "nhà"}},
+  {"nhom": "Hàng i", "am": "ie", "gan": "i-ê", "vi_du": {"han": "写", "pinyin": "xiě", "nghia": "viết"}},
+  {"nhom": "Hàng i", "am": "iao", "gan": "i-ao", "vi_du": {"han": "小", "pinyin": "xiǎo", "nghia": "nhỏ"}},
+  {"nhom": "Hàng i", "am": "iu", "gan": "i-âu (viết gọn của iou)", "vi_du": {"han": "六", "pinyin": "liù", "nghia": "sáu"}},
+  {"nhom": "Hàng i", "am": "ian", "gan": "iên (không đọc \"i-an\")", "vi_du": {"han": "天", "pinyin": "tiān", "nghia": "trời, ngày"}},
+  {"nhom": "Hàng i", "am": "in", "gan": "in", "vi_du": {"han": "心", "pinyin": "xīn", "nghia": "tim"}},
+  {"nhom": "Hàng i", "am": "iang", "gan": "i-ang", "vi_du": {"han": "想", "pinyin": "xiǎng", "nghia": "muốn, nghĩ"}},
+  {"nhom": "Hàng i", "am": "ing", "gan": "gần \"inh\", kết thúc bằng \"ng\"", "vi_du": {"han": "请", "pinyin": "qǐng", "nghia": "mời"}},
+  {"nhom": "Hàng i", "am": "iong", "gan": "i-ung", "vi_du": {"han": "熊", "pinyin": "xióng", "nghia": "con gấu"}},
+  {"nhom": "Hàng u", "am": "ua", "gan": "oa", "vi_du": {"han": "花", "pinyin": "huā", "nghia": "hoa"}},
+  {"nhom": "Hàng u", "am": "uo", "gan": "u-ô, gần \"ua\"", "vi_du": {"han": "坐", "pinyin": "zuò", "nghia": "ngồi"}},
+  {"nhom": "Hàng u", "am": "uai", "gan": "oai", "vi_du": {"han": "块", "pinyin": "kuài", "nghia": "miếng, đồng"}},
+  {"nhom": "Hàng u", "am": "ui", "gan": "uây (viết gọn của uei)", "vi_du": {"han": "水", "pinyin": "shuǐ", "nghia": "nước"}},
+  {"nhom": "Hàng u", "am": "uan", "gan": "oan", "vi_du": {"han": "关", "pinyin": "guān", "nghia": "đóng"}},
+  {"nhom": "Hàng u", "am": "un", "gan": "uân (viết gọn của uen)", "vi_du": {"han": "春", "pinyin": "chūn", "nghia": "mùa xuân"}},
+  {"nhom": "Hàng u", "am": "uang", "gan": "oang", "vi_du": {"han": "黄", "pinyin": "huáng", "nghia": "màu vàng"}},
+  {"nhom": "Hàng u", "am": "ueng", "gan": "uâng (chỉ gặp ở dạng weng)", "vi_du": {"han": "翁", "pinyin": "wēng", "nghia": "ông lão"}},
+  {"nhom": "Hàng ü", "am": "üe", "gan": "uy-ê, đọc liền", "vi_du": {"han": "月", "pinyin": "yuè", "nghia": "tháng"}},
+  {"nhom": "Hàng ü", "am": "üan", "gan": "uy-en, gần \"uyên\"", "vi_du": {"han": "远", "pinyin": "yuǎn", "nghia": "xa"}},
+  {"nhom": "Hàng ü", "am": "ün", "gan": "uyn, môi tròn", "vi_du": {"han": "云", "pinyin": "yún", "nghia": "mây"}},
+  {"nhom": "Chữ i đọc khác thường", "am": "-i sau z, c, s", "gan": "ư, răng khép", "vi_du": {"han": "四", "pinyin": "sì", "nghia": "bốn"}},
+  {"nhom": "Chữ i đọc khác thường", "am": "-i sau zh, ch, sh, r", "gan": "ư đọc cong lưỡi", "vi_du": {"han": "吃", "pinyin": "chī", "nghia": "ăn"}}
+],
+"thanh_dieu": [
+  {"so": 1, "ten": "Thanh 1", "ky_hieu": "ā", "duong_net": "5 → 5", "mo_ta": "Cao và ngang, giữ đều từ đầu đến cuối.", "gan": "Thanh ngang, nhưng cao hơn giọng nói thường.", "vi_du": {"han": "妈", "pinyin": "mā", "nghia": "mẹ"}},
+  {"so": 2, "ten": "Thanh 2", "ky_hieu": "á", "duong_net": "3 → 5", "mo_ta": "Đi lên, từ giữa tới cao.", "gan": "Thanh sắc.", "vi_du": {"han": "麻", "pinyin": "má", "nghia": "cây gai; tê"}},
+  {"so": 3, "ten": "Thanh 3", "ky_hieu": "ǎ", "duong_net": "2 → 1 → 4", "mo_ta": "Xuống thấp rồi vòng lên. Trong câu thường chỉ còn phần thấp.", "gan": "Thanh hỏi.", "vi_du": {"han": "马", "pinyin": "mǎ", "nghia": "ngựa"}},
+  {"so": 4, "ten": "Thanh 4", "ky_hieu": "à", "duong_net": "5 → 1", "mo_ta": "Rơi nhanh từ cao nhất xuống thấp nhất, dứt khoát.", "gan": "Không có thanh tương ứng. Đừng thay bằng thanh huyền hay thanh nặng: thanh 4 bắt đầu ở chỗ cao nhất.", "vi_du": {"han": "骂", "pinyin": "mà", "nghia": "mắng"}},
+  {"so": 0, "ten": "Thanh nhẹ", "ky_hieu": "a", "duong_net": "ngắn", "mo_ta": "Ngắn và nhẹ, không có đường nét riêng; cao hay thấp tùy âm tiết đứng trước.", "gan": "Như tiếng đệm đọc lướt ở cuối câu.", "vi_du": {"han": "吗", "pinyin": "ma", "nghia": "trợ từ hỏi"}}
+],
+"bien_dieu": [
+  {"ten": "Hai thanh 3 liền nhau", "quy_tac": "Chữ đứng trước đọc thành thanh 2. Pinyin vẫn viết thanh 3 cho cả hai.", "vi_du": [{"han": "你好", "pinyin": "nǐ hǎo", "doc": "ní hǎo", "nghia": "xin chào"}, {"han": "很好", "pinyin": "hěn hǎo", "doc": "hén hǎo", "nghia": "rất tốt"}, {"han": "水果", "pinyin": "shuǐguǒ", "doc": "shuíguǒ", "nghia": "hoa quả"}]},
+  {"ten": "Thanh 3 trước các thanh khác", "quy_tac": "Trước thanh 1, 2, 4 và thanh nhẹ, thanh 3 chỉ đọc phần thấp, không vòng lên. Cách viết không đổi.", "vi_du": [{"han": "老师", "pinyin": "lǎoshī", "doc": "lǎoshī", "nghia": "thầy cô giáo"}, {"han": "很大", "pinyin": "hěn dà", "doc": "hěn dà", "nghia": "rất to"}, {"han": "喜欢", "pinyin": "xǐhuan", "doc": "xǐhuan", "nghia": "thích"}]},
+  {"ten": "不", "quy_tac": "Gốc là bù. Trước thanh 4 đọc thành bú. Trước thanh 1, 2, 3 giữ bù.", "vi_du": [{"han": "不是", "pinyin": "bú shì", "doc": "bú shì", "nghia": "không phải"}, {"han": "不去", "pinyin": "bú qù", "doc": "bú qù", "nghia": "không đi"}, {"han": "不喝", "pinyin": "bù hē", "doc": "bù hē", "nghia": "không uống"}, {"han": "不好", "pinyin": "bù hǎo", "doc": "bù hǎo", "nghia": "không tốt"}]},
+  {"ten": "一", "quy_tac": "Gốc là yī. Trước thanh 4 đọc yí. Trước thanh 1, 2, 3 đọc yì. Khi đếm số, nói số thứ tự, ngày tháng hoặc đứng cuối từ thì giữ yī.", "vi_du": [{"han": "一个", "pinyin": "yí ge", "doc": "yí ge", "nghia": "một cái"}, {"han": "一块", "pinyin": "yí kuài", "doc": "yí kuài", "nghia": "một đồng"}, {"han": "一天", "pinyin": "yì tiān", "doc": "yì tiān", "nghia": "một ngày"}, {"han": "一年", "pinyin": "yì nián", "doc": "yì nián", "nghia": "một năm"}, {"han": "一本", "pinyin": "yì běn", "doc": "yì běn", "nghia": "một quyển"}, {"han": "十一", "pinyin": "shíyī", "doc": "shíyī", "nghia": "mười một"}, {"han": "一月", "pinyin": "yī yuè", "doc": "yī yuè", "nghia": "tháng một"}]}
+],
+"net": [
+  {"hinh": "ngang", "ten_viet": "Nét ngang", "han": "横", "pinyin": "héng", "huong": "Từ trái sang phải.", "vi_du": "一 二 三"},
+  {"hinh": "so", "ten_viet": "Nét sổ", "han": "竖", "pinyin": "shù", "huong": "Từ trên xuống dưới.", "vi_du": "十 中 上"},
+  {"hinh": "phay", "ten_viet": "Nét phẩy", "han": "撇", "pinyin": "piě", "huong": "Từ trên phải kéo xuống dưới trái.", "vi_du": "人 八 大"},
+  {"hinh": "mac", "ten_viet": "Nét mác", "han": "捺", "pinyin": "nà", "huong": "Từ trên trái kéo xuống dưới phải.", "vi_du": "人 八 大"},
+  {"hinh": "cham", "ten_viet": "Nét chấm", "han": "点", "pinyin": "diǎn", "huong": "Ấn một nét ngắn từ trên xuống.", "vi_du": "六 小 我"},
+  {"hinh": "hat", "ten_viet": "Nét hất", "han": "提", "pinyin": "tí", "huong": "Từ dưới trái hất lên trên phải.", "vi_du": "打 我 汉"},
+  {"hinh": "gap", "ten_viet": "Nét gập", "han": "折", "pinyin": "zhé", "huong": "Đổi hướng giữa chừng mà không nhấc bút.", "vi_du": "口 日 五"},
+  {"hinh": "moc", "ten_viet": "Nét móc", "han": "钩", "pinyin": "gōu", "huong": "Cuối nét bật ngược một móc nhỏ.", "vi_du": "小 你 水"}
+],
+"thu_tu_net": [
+  {"quy_tac": "Trên trước, dưới sau", "vi_du": {"han": "三", "pinyin": "sān", "nghia": "ba"}, "cach": "Ba nét ngang, viết lần lượt từ trên xuống."},
+  {"quy_tac": "Trái trước, phải sau", "vi_du": {"han": "你", "pinyin": "nǐ", "nghia": "bạn"}, "cach": "Viết xong phần 亻 bên trái rồi mới sang phần bên phải."},
+  {"quy_tac": "Ngang trước, sổ sau", "vi_du": {"han": "十", "pinyin": "shí", "nghia": "mười"}, "cach": "Nét ngang rồi tới nét sổ cắt qua."},
+  {"quy_tac": "Phẩy trước, mác sau", "vi_du": {"han": "人", "pinyin": "rén", "nghia": "người"}, "cach": "Nét phẩy bên trái rồi tới nét mác bên phải."},
+  {"quy_tac": "Ngoài trước, trong sau", "vi_du": {"han": "月", "pinyin": "yuè", "nghia": "tháng"}, "cach": "Viết khung ngoài rồi tới hai nét ngang bên trong."},
+  {"quy_tac": "Vào trong rồi mới đóng cửa", "vi_du": {"han": "国", "pinyin": "guó", "nghia": "nước"}, "cach": "Khung ba cạnh, phần 玉 ở trong, cuối cùng mới tới nét ngang đóng đáy."},
+  {"quy_tac": "Giữa trước, hai bên sau", "vi_du": {"han": "小", "pinyin": "xiǎo", "nghia": "nhỏ"}, "cach": "Nét sổ móc ở giữa, rồi nét bên trái, rồi nét bên phải."}
+],
+"bo_thu": [
+  {"bo": "亻", "goc": "人", "pinyin": "rén", "hanviet": "nhân", "nghia": "người, việc của con người", "vi_tri": "bên trái", "vi_du": [{"han": "你", "pinyin": "nǐ", "nghia": "bạn"}, {"han": "他", "pinyin": "tā", "nghia": "anh ấy"}, {"han": "做", "pinyin": "zuò", "nghia": "làm"}]},
+  {"bo": "口", "goc": "口", "pinyin": "kǒu", "hanviet": "khẩu", "nghia": "miệng: ăn, nói, tiếng kêu", "vi_tri": "bên trái hoặc phía dưới", "vi_du": [{"han": "吃", "pinyin": "chī", "nghia": "ăn"}, {"han": "喝", "pinyin": "hē", "nghia": "uống"}, {"han": "叫", "pinyin": "jiào", "nghia": "gọi"}]},
+  {"bo": "女", "goc": "女", "pinyin": "nǚ", "hanviet": "nữ", "nghia": "phụ nữ", "vi_tri": "bên trái", "vi_du": [{"han": "她", "pinyin": "tā", "nghia": "cô ấy"}, {"han": "妈", "pinyin": "mā", "nghia": "mẹ"}, {"han": "好", "pinyin": "hǎo", "nghia": "tốt"}]},
+  {"bo": "忄", "goc": "心", "pinyin": "xīn", "hanviet": "tâm", "nghia": "tình cảm, suy nghĩ", "vi_tri": "忄 bên trái, 心 phía dưới", "vi_du": [{"han": "想", "pinyin": "xiǎng", "nghia": "muốn, nghĩ"}, {"han": "忙", "pinyin": "máng", "nghia": "bận"}, {"han": "您", "pinyin": "nín", "nghia": "ông, bà (kính trọng)"}]},
+  {"bo": "扌", "goc": "手", "pinyin": "shǒu", "hanviet": "thủ", "nghia": "tay, động tác bằng tay", "vi_tri": "扌 bên trái, 手 phía dưới", "vi_du": [{"han": "打", "pinyin": "dǎ", "nghia": "đánh"}, {"han": "找", "pinyin": "zhǎo", "nghia": "tìm"}, {"han": "拿", "pinyin": "ná", "nghia": "cầm"}]},
+  {"bo": "氵", "goc": "水", "pinyin": "shuǐ", "hanviet": "thủy", "nghia": "nước, chất lỏng", "vi_tri": "bên trái", "vi_du": [{"han": "汉", "pinyin": "hàn", "nghia": "Hán (trong 汉语)"}, {"han": "没", "pinyin": "méi", "nghia": "không có"}, {"han": "洗", "pinyin": "xǐ", "nghia": "rửa, giặt"}]},
+  {"bo": "木", "goc": "木", "pinyin": "mù", "hanviet": "mộc", "nghia": "cây, đồ bằng gỗ", "vi_tri": "bên trái hoặc phía dưới", "vi_du": [{"han": "杯", "pinyin": "bēi", "nghia": "cốc"}, {"han": "桌", "pinyin": "zhuō", "nghia": "bàn"}, {"han": "椅", "pinyin": "yǐ", "nghia": "ghế"}]},
+  {"bo": "日", "goc": "日", "pinyin": "rì", "hanviet": "nhật", "nghia": "mặt trời, thời gian", "vi_tri": "bên trái hoặc phía trên", "vi_du": [{"han": "明", "pinyin": "míng", "nghia": "sáng"}, {"han": "时", "pinyin": "shí", "nghia": "lúc, giờ"}, {"han": "昨", "pinyin": "zuó", "nghia": "hôm qua (trong 昨天)"}]},
+  {"bo": "月", "goc": "月", "pinyin": "yuè", "hanviet": "nguyệt", "nghia": "trăng, tháng", "vi_tri": "bên phải hoặc bên trái", "vi_du": [{"han": "朋", "pinyin": "péng", "nghia": "bạn (trong 朋友)"}, {"han": "期", "pinyin": "qī", "nghia": "kỳ hạn (trong 星期)"}, {"han": "服", "pinyin": "fú", "nghia": "áo quần (trong 衣服)"}]},
+  {"bo": "灬", "goc": "火", "pinyin": "huǒ", "hanviet": "hỏa", "nghia": "lửa, sức nóng", "vi_tri": "灬 phía dưới, 火 bên trái", "vi_du": [{"han": "点", "pinyin": "diǎn", "nghia": "chấm; giờ"}, {"han": "热", "pinyin": "rè", "nghia": "nóng"}, {"han": "灯", "pinyin": "dēng", "nghia": "đèn"}]},
+  {"bo": "讠", "goc": "言", "pinyin": "yán", "hanviet": "ngôn", "nghia": "lời nói, ngôn ngữ", "vi_tri": "bên trái", "vi_du": [{"han": "说", "pinyin": "shuō", "nghia": "nói"}, {"han": "话", "pinyin": "huà", "nghia": "lời nói"}, {"han": "请", "pinyin": "qǐng", "nghia": "mời"}]},
+  {"bo": "辶", "goc": "辵", "pinyin": "chuò", "hanviet": "sước", "nghia": "đi lại, đường xa gần", "vi_tri": "ôm bên trái và phía dưới", "vi_du": [{"han": "这", "pinyin": "zhè", "nghia": "này"}, {"han": "进", "pinyin": "jìn", "nghia": "vào"}, {"han": "远", "pinyin": "yuǎn", "nghia": "xa"}]},
+  {"bo": "艹", "goc": "艸", "pinyin": "cǎo", "hanviet": "thảo", "nghia": "cỏ cây", "vi_tri": "phía trên", "vi_du": [{"han": "菜", "pinyin": "cài", "nghia": "rau"}, {"han": "茶", "pinyin": "chá", "nghia": "trà"}, {"han": "花", "pinyin": "huā", "nghia": "hoa"}]},
+  {"bo": "土", "goc": "土", "pinyin": "tǔ", "hanviet": "thổ", "nghia": "đất", "vi_tri": "bên trái hoặc phía dưới", "vi_du": [{"han": "在", "pinyin": "zài", "nghia": "ở"}, {"han": "坐", "pinyin": "zuò", "nghia": "ngồi"}, {"han": "块", "pinyin": "kuài", "nghia": "miếng, đồng"}]},
+  {"bo": "宀", "goc": "宀", "pinyin": "mián", "hanviet": "miên", "nghia": "mái nhà", "vi_tri": "phía trên", "vi_du": [{"han": "家", "pinyin": "jiā", "nghia": "nhà"}, {"han": "客", "pinyin": "kè", "nghia": "khách"}, {"han": "安", "pinyin": "ān", "nghia": "yên"}]},
+  {"bo": "钅", "goc": "金", "pinyin": "jīn", "hanviet": "kim", "nghia": "kim loại, tiền bạc", "vi_tri": "bên trái", "vi_du": [{"han": "钱", "pinyin": "qián", "nghia": "tiền"}, {"han": "钟", "pinyin": "zhōng", "nghia": "chuông, đồng hồ"}, {"han": "银", "pinyin": "yín", "nghia": "bạc"}]},
+  {"bo": "饣", "goc": "食", "pinyin": "shí", "hanviet": "thực", "nghia": "ăn uống", "vi_tri": "bên trái", "vi_du": [{"han": "饭", "pinyin": "fàn", "nghia": "cơm"}, {"han": "饿", "pinyin": "è", "nghia": "đói"}, {"han": "馆", "pinyin": "guǎn", "nghia": "quán (trong 饭馆)"}]},
+  {"bo": "目", "goc": "目", "pinyin": "mù", "hanviet": "mục", "nghia": "mắt, việc nhìn", "vi_tri": "bên trái hoặc phía dưới", "vi_du": [{"han": "看", "pinyin": "kàn", "nghia": "nhìn"}, {"han": "睡", "pinyin": "shuì", "nghia": "ngủ"}, {"han": "眼", "pinyin": "yǎn", "nghia": "mắt"}]},
+  {"bo": "囗", "goc": "囗", "pinyin": "wéi", "hanviet": "vi", "nghia": "bao quanh", "vi_tri": "bao bên ngoài", "vi_du": [{"han": "国", "pinyin": "guó", "nghia": "nước"}, {"han": "回", "pinyin": "huí", "nghia": "về"}, {"han": "四", "pinyin": "sì", "nghia": "bốn"}]},
+  {"bo": "犭", "goc": "犬", "pinyin": "quǎn", "hanviet": "khuyển", "nghia": "thú vật", "vi_tri": "bên trái", "vi_du": [{"han": "狗", "pinyin": "gǒu", "nghia": "chó"}, {"han": "猫", "pinyin": "māo", "nghia": "mèo"}, {"han": "猪", "pinyin": "zhū", "nghia": "lợn"}]}
+],
+"gian_phon": [
+  {"gian": "说", "phon": "說", "pinyin": "shuō", "nghia": "nói", "cach": "Bộ 言 rút thành 讠."},
+  {"gian": "钱", "phon": "錢", "pinyin": "qián", "nghia": "tiền", "cach": "Bộ 金 rút thành 钅."},
+  {"gian": "饭", "phon": "飯", "pinyin": "fàn", "nghia": "cơm", "cach": "Bộ 食 rút thành 饣."},
+  {"gian": "妈", "phon": "媽", "pinyin": "mā", "nghia": "mẹ", "cach": "Phần 馬 rút thành 马."},
+  {"gian": "书", "phon": "書", "pinyin": "shū", "nghia": "sách", "cach": "Lấy dáng viết nhanh (chữ thảo) làm chữ chuẩn."},
+  {"gian": "车", "phon": "車", "pinyin": "chē", "nghia": "xe", "cach": "Lấy dáng viết nhanh (chữ thảo) làm chữ chuẩn."},
+  {"gian": "东", "phon": "東", "pinyin": "dōng", "nghia": "đông", "cach": "Lấy dáng viết nhanh (chữ thảo) làm chữ chuẩn."},
+  {"gian": "电", "phon": "電", "pinyin": "diàn", "nghia": "điện", "cach": "Bỏ phần 雨 phía trên."},
+  {"gian": "开", "phon": "開", "pinyin": "kāi", "nghia": "mở", "cach": "Bỏ khung 門 bên ngoài."},
+  {"gian": "飞", "phon": "飛", "pinyin": "fēi", "nghia": "bay", "cach": "Chỉ giữ lại một góc của chữ."},
+  {"gian": "爱", "phon": "愛", "pinyin": "ài", "nghia": "yêu", "cach": "Bỏ chữ 心 ở giữa, phần dưới đổi thành 友."},
+  {"gian": "国", "phon": "國", "pinyin": "guó", "nghia": "nước", "cach": "Phần 或 bên trong đổi thành 玉."},
+  {"gian": "后", "phon": "後", "pinyin": "hòu", "nghia": "sau", "cach": "Mượn chữ 后 (hoàng hậu) có sẵn, đọc giống mà ít nét hơn."},
+  {"gian": "里", "phon": "裡", "pinyin": "lǐ", "nghia": "trong", "cach": "Mượn chữ 里 (làng, dặm) có sẵn, đọc giống mà ít nét hơn."}
+],
+"tuong_ung": [
+  {"tq": "x", "hv": "h hoặc t", "vi_du": [{"han": "学", "pinyin": "xué", "hanviet": "học"}, {"han": "下", "pinyin": "xià", "hanviet": "hạ"}, {"han": "小", "pinyin": "xiǎo", "hanviet": "tiểu"}, {"han": "先", "pinyin": "xiān", "hanviet": "tiên"}]},
+  {"tq": "j", "hv": "k, c hoặc gi", "vi_du": [{"han": "今", "pinyin": "jīn", "hanviet": "kim"}, {"han": "九", "pinyin": "jiǔ", "hanviet": "cửu"}, {"han": "家", "pinyin": "jiā", "hanviet": "gia"}, {"han": "见", "pinyin": "jiàn", "hanviet": "kiến"}]},
+  {"tq": "q", "hv": "kh, th hoặc t", "vi_du": [{"han": "去", "pinyin": "qù", "hanviet": "khứ"}, {"han": "请", "pinyin": "qǐng", "hanviet": "thỉnh"}, {"han": "七", "pinyin": "qī", "hanviet": "thất"}, {"han": "钱", "pinyin": "qián", "hanviet": "tiền"}]},
+  {"tq": "zh, ch", "hv": "tr, ch hoặc x", "vi_du": [{"han": "中", "pinyin": "zhōng", "hanviet": "trung"}, {"han": "住", "pinyin": "zhù", "hanviet": "trú"}, {"han": "茶", "pinyin": "chá", "hanviet": "trà"}, {"han": "出", "pinyin": "chū", "hanviet": "xuất"}]},
+  {"tq": "sh", "hv": "th hoặc s", "vi_du": [{"han": "书", "pinyin": "shū", "hanviet": "thư"}, {"han": "水", "pinyin": "shuǐ", "hanviet": "thủy"}, {"han": "生", "pinyin": "shēng", "hanviet": "sinh"}, {"han": "师", "pinyin": "shī", "hanviet": "sư"}]},
+  {"tq": "r", "hv": "nh", "vi_du": [{"han": "人", "pinyin": "rén", "hanviet": "nhân"}, {"han": "热", "pinyin": "rè", "hanviet": "nhiệt"}, {"han": "认", "pinyin": "rèn", "hanviet": "nhận"}]},
+  {"tq": "f", "hv": "ph", "vi_du": [{"han": "飞", "pinyin": "fēi", "hanviet": "phi"}, {"han": "饭", "pinyin": "fàn", "hanviet": "phạn"}, {"han": "分", "pinyin": "fēn", "hanviet": "phân"}]},
+  {"tq": "d", "hv": "đ", "vi_du": [{"han": "大", "pinyin": "dà", "hanviet": "đại"}, {"han": "电", "pinyin": "diàn", "hanviet": "điện"}, {"han": "东", "pinyin": "dōng", "hanviet": "đông"}]},
+  {"tq": "t", "hv": "th", "vi_du": [{"han": "天", "pinyin": "tiān", "hanviet": "thiên"}, {"han": "听", "pinyin": "tīng", "hanviet": "thính"}, {"han": "太", "pinyin": "tài", "hanviet": "thái"}]},
+  {"tq": "w", "hv": "ng", "vi_du": [{"han": "我", "pinyin": "wǒ", "hanviet": "ngã"}, {"han": "五", "pinyin": "wǔ", "hanviet": "ngũ"}, {"han": "午", "pinyin": "wǔ", "hanviet": "ngọ"}]},
+  {"tq": "vần tận cùng n", "hv": "có khi là m", "vi_du": [{"han": "三", "pinyin": "sān", "hanviet": "tam"}, {"han": "点", "pinyin": "diǎn", "hanviet": "điểm"}, {"han": "今", "pinyin": "jīn", "hanviet": "kim"}]},
+  {"tq": "không còn âm cuối", "hv": "tận cùng p, t, c, ch", "vi_du": [{"han": "学", "pinyin": "xué", "hanviet": "học"}, {"han": "十", "pinyin": "shí", "hanviet": "thập"}, {"han": "八", "pinyin": "bā", "hanviet": "bát"}, {"han": "客", "pinyin": "kè", "hanviet": "khách"}]}
+],
+"ban_gia": [
+  {"han": "小心", "pinyin": "xiǎoxīn", "hanviet": "tiểu tâm", "tuong": "nhỏ nhen, hẹp hòi", "nghia": "cẩn thận, coi chừng"},
+  {"han": "东西", "pinyin": "dōngxi", "hanviet": "đông tây", "tuong": "hướng đông và hướng tây", "nghia": "đồ vật"},
+  {"han": "大家", "pinyin": "dàjiā", "hanviet": "đại gia", "tuong": "người rất giàu", "nghia": "mọi người"},
+  {"han": "认识", "pinyin": "rènshi", "hanviet": "nhận thức", "tuong": "hiểu biết về một vấn đề", "nghia": "quen, biết (người, chữ, đường)"},
+  {"han": "高兴", "pinyin": "gāoxìng", "hanviet": "cao hứng", "tuong": "nổi hứng bất chợt", "nghia": "vui, vui mừng"},
+  {"han": "工作", "pinyin": "gōngzuò", "hanviet": "công tác", "tuong": "đi làm việc ở nơi khác", "nghia": "làm việc; công việc"},
+  {"han": "医生", "pinyin": "yīshēng", "hanviet": "y sinh", "tuong": "sinh viên trường y", "nghia": "bác sĩ"},
+  {"han": "博士", "pinyin": "bóshì", "hanviet": "bác sĩ", "tuong": "bác sĩ", "nghia": "tiến sĩ"},
+  {"han": "仔细", "pinyin": "zǐxì", "hanviet": "tử tế", "tuong": "tốt bụng, đàng hoàng", "nghia": "kỹ lưỡng, tỉ mỉ"},
+  {"han": "便宜", "pinyin": "piányi", "hanviet": "tiện nghi", "tuong": "đầy đủ đồ dùng, thoải mái", "nghia": "rẻ"},
+  {"han": "到底", "pinyin": "dàodǐ", "hanviet": "đáo để", "tuong": "ghê gớm, không chịu thua ai", "nghia": "rốt cuộc; đến cùng"},
+  {"han": "表情", "pinyin": "biǎoqíng", "hanviet": "biểu tình", "tuong": "tụ tập xuống đường để phản đối", "nghia": "nét mặt, vẻ mặt"}
+],
+"ngu_phap": [
+  {"id": 1, "ten": "Trật tự câu cơ bản", "cong_thuc": "Chủ ngữ + thời gian + nơi chốn + động từ + tân ngữ", "giai_thich": "Khung chủ ngữ, động từ, tân ngữ giống tiếng Việt. Chỗ khác là thời gian và nơi chốn phải đứng trước động từ, không đặt ở cuối câu.", "vi_du": [{"han": "我喝茶。", "pinyin": "Wǒ hē chá.", "nghia": "Tôi uống trà."}, {"han": "我明天去北京。", "pinyin": "Wǒ míngtiān qù Běijīng.", "nghia": "Ngày mai tôi đi Bắc Kinh."}, {"han": "我在家看电视。", "pinyin": "Wǒ zài jiā kàn diànshì.", "nghia": "Tôi xem ti vi ở nhà."}], "loi": {"sai": "我看电视在家。", "dung": {"han": "我在家看电视。", "pinyin": "Wǒ zài jiā kàn diànshì.", "nghia": "Tôi xem ti vi ở nhà."}, "vi_sao": "Xếp theo tiếng Việt thì \"ở nhà\" nằm cuối câu. Tiếng Trung đưa cụm 在家 lên trước động từ."}},
+  {"id": 2, "ten": "Câu với 是", "cong_thuc": "A + 是 + B · phủ định: A + 不是 + B", "giai_thich": "是 nối hai danh từ, như \"là\". Phủ định dùng 不, và 不 trước 是 đọc là bú.", "vi_du": [{"han": "我是越南人。", "pinyin": "Wǒ shì Yuènán rén.", "nghia": "Tôi là người Việt Nam."}, {"han": "他不是老师。", "pinyin": "Tā bú shì lǎoshī.", "nghia": "Anh ấy không phải là giáo viên."}, {"han": "这是茶。", "pinyin": "Zhè shì chá.", "nghia": "Đây là trà."}], "loi": {"sai": "我是高兴。", "dung": {"han": "我很高兴。", "pinyin": "Wǒ hěn gāoxìng.", "nghia": "Tôi vui."}, "vi_sao": "是 không đứng trước tính từ. Tính từ tự làm vị ngữ, thường kèm 很."}},
+  {"id": 3, "ten": "的 nối phần bổ nghĩa với danh từ", "cong_thuc": "Người sở hữu hoặc phần bổ nghĩa + 的 + danh từ", "giai_thich": "Ngược với tiếng Việt: phần bổ nghĩa đứng trước, danh từ chính đứng sau. Với người thân và nơi mình thuộc về, thường bỏ 的.", "vi_du": [{"han": "我的书", "pinyin": "wǒ de shū", "nghia": "sách của tôi"}, {"han": "老师的电脑", "pinyin": "lǎoshī de diànnǎo", "nghia": "máy tính của thầy giáo"}, {"han": "我妈妈", "pinyin": "wǒ māma", "nghia": "mẹ tôi"}], "loi": {"sai": "书的我", "dung": {"han": "我的书", "pinyin": "wǒ de shū", "nghia": "sách của tôi"}, "vi_sao": "Đừng dịch từng chữ theo thứ tự \"sách của tôi\". Danh từ chính luôn đứng sau 的."}},
+  {"id": 4, "ten": "Câu hỏi có hay không với 吗", "cong_thuc": "Câu kể + 吗？", "giai_thich": "Giữ nguyên câu kể, thêm 吗 vào cuối là thành câu hỏi. Không đảo trật tự từ.", "vi_du": [{"han": "你是学生吗？", "pinyin": "Nǐ shì xuésheng ma?", "nghia": "Bạn là học sinh phải không?"}, {"han": "你喝茶吗？", "pinyin": "Nǐ hē chá ma?", "nghia": "Bạn uống trà không?"}, {"han": "他在家吗？", "pinyin": "Tā zài jiā ma?", "nghia": "Anh ấy có ở nhà không?"}], "loi": {"sai": "你去哪儿吗？", "dung": {"han": "你去哪儿？", "pinyin": "Nǐ qù nǎr?", "nghia": "Bạn đi đâu?"}, "vi_sao": "Câu đã có từ để hỏi thì không thêm 吗 nữa."}},
+  {"id": 5, "ten": "Câu hỏi với 什么, 谁, 哪儿", "cong_thuc": "Đặt từ để hỏi đúng vào chỗ của phần muốn hỏi", "giai_thich": "Trật tự câu hỏi giống hệt câu trả lời, chỉ thay phần chưa biết bằng từ để hỏi. Điểm này giống tiếng Việt, khác tiếng Anh.", "vi_du": [{"han": "这是什么？", "pinyin": "Zhè shì shénme?", "nghia": "Đây là cái gì?"}, {"han": "谁是你的老师？", "pinyin": "Shéi shì nǐ de lǎoshī?", "nghia": "Ai là thầy giáo của bạn?"}, {"han": "你住在哪儿？", "pinyin": "Nǐ zhù zài nǎr?", "nghia": "Bạn sống ở đâu?"}], "loi": {"sai": "什么你吃？", "dung": {"han": "你吃什么？", "pinyin": "Nǐ chī shénme?", "nghia": "Bạn ăn gì?"}, "vi_sao": "Không kéo từ để hỏi lên đầu câu như tiếng Anh."}},
+  {"id": 6, "ten": "几 và 多少", "cong_thuc": "几 + lượng từ + danh từ · 多少 + danh từ", "giai_thich": "几 dùng khi đoán con số nhỏ hơn mười và bắt buộc có lượng từ. 多少 dùng cho số bất kỳ, lượng từ có thể bỏ.", "vi_du": [{"han": "你家有几个人？", "pinyin": "Nǐ jiā yǒu jǐ ge rén?", "nghia": "Nhà bạn có mấy người?"}, {"han": "你们学校有多少学生？", "pinyin": "Nǐmen xuéxiào yǒu duōshao xuésheng?", "nghia": "Trường các bạn có bao nhiêu học sinh?"}, {"han": "这个多少钱？", "pinyin": "Zhège duōshao qián?", "nghia": "Cái này bao nhiêu tiền?"}], "loi": {"sai": "你有几书？", "dung": {"han": "你有几本书？", "pinyin": "Nǐ yǒu jǐ běn shū?", "nghia": "Bạn có mấy quyển sách?"}, "vi_sao": "Sau 几 thiếu lượng từ. Sách dùng 本."}},
+  {"id": 7, "ten": "Phủ định: 不 và 没", "cong_thuc": "不 + động từ hoặc tính từ · 没(有) + động từ · 没有 + danh từ", "giai_thich": "不 phủ định thói quen, ý muốn, tính chất, việc hiện tại và sắp tới. 没 phủ định việc đã không xảy ra. Riêng 有 chỉ phủ định bằng 没.", "vi_du": [{"han": "我不喝茶。", "pinyin": "Wǒ bù hē chá.", "nghia": "Tôi không uống trà."}, {"han": "他昨天没来。", "pinyin": "Tā zuótiān méi lái.", "nghia": "Hôm qua anh ấy không đến."}, {"han": "我没有钱。", "pinyin": "Wǒ méiyǒu qián.", "nghia": "Tôi không có tiền."}], "loi": {"sai": "我不有钱。", "dung": {"han": "我没有钱。", "pinyin": "Wǒ méiyǒu qián.", "nghia": "Tôi không có tiền."}, "vi_sao": "Không có 不有. Ngược lại, 是 chỉ đi với 不: 不是, không nói 没是."}},
+  {"id": 8, "ten": "很 với tính từ", "cong_thuc": "Chủ ngữ + 很 + tính từ · phủ định: 不 + tính từ", "giai_thich": "Tính từ làm vị ngữ trực tiếp, không cần 是. Trong câu khẳng định thường thêm 很 cho câu đứng vững; lúc đó 很 gần như không còn nghĩa \"rất\".", "vi_du": [{"han": "我很好。", "pinyin": "Wǒ hěn hǎo.", "nghia": "Tôi khỏe."}, {"han": "今天很冷。", "pinyin": "Jīntiān hěn lěng.", "nghia": "Hôm nay lạnh."}, {"han": "今天不冷。", "pinyin": "Jīntiān bù lěng.", "nghia": "Hôm nay không lạnh."}], "loi": {"sai": "她是很漂亮。", "dung": {"han": "她很漂亮。", "pinyin": "Tā hěn piàoliang.", "nghia": "Cô ấy xinh."}, "vi_sao": "Thừa 是. Bỏ luôn cả 很 (她漂亮) thì câu nghe như đang so sánh với người khác."}},
+  {"id": 9, "ten": "有: có và ở đâu có gì", "cong_thuc": "Ai + 有 + cái gì · Nơi chốn + 有 + cái gì", "giai_thich": "有 chỉ sở hữu, và cũng dùng để nói ở một chỗ có một vật. Phủ định luôn là 没有.", "vi_du": [{"han": "我有一个女儿。", "pinyin": "Wǒ yǒu yí ge nǚ'ér.", "nghia": "Tôi có một con gái."}, {"han": "桌子上有一本书。", "pinyin": "Zhuōzi shang yǒu yì běn shū.", "nghia": "Trên bàn có một quyển sách."}, {"han": "我没有电脑。", "pinyin": "Wǒ méiyǒu diànnǎo.", "nghia": "Tôi không có máy tính."}], "loi": {"sai": "一本书在桌子上。", "dung": {"han": "桌子上有一本书。", "pinyin": "Zhuōzi shang yǒu yì běn shū.", "nghia": "Trên bàn có một quyển sách."}, "vi_sao": "Vật chưa xác định (một quyển sách nào đó) không mở đầu câu với 在. Nói \"ở đâu có gì\" thì nơi chốn đứng trước rồi tới 有. Vật đã biết rõ mới dùng 在: 书在桌子上."}},
+  {"id": 10, "ten": "在: ở, tại, đang", "cong_thuc": "A + 在 + nơi chốn · A + 在 + nơi chốn + động từ · A + 在 + động từ", "giai_thich": "在 có ba việc: làm động từ \"ở\", làm giới từ \"tại\" đứng trước động từ, và báo hành động đang diễn ra.", "vi_du": [{"han": "我在家。", "pinyin": "Wǒ zài jiā.", "nghia": "Tôi ở nhà."}, {"han": "我在医院工作。", "pinyin": "Wǒ zài yīyuàn gōngzuò.", "nghia": "Tôi làm việc ở bệnh viện."}, {"han": "他在睡觉。", "pinyin": "Tā zài shuì jiào.", "nghia": "Anh ấy đang ngủ."}], "loi": {"sai": "我工作在医院。", "dung": {"han": "我在医院工作。", "pinyin": "Wǒ zài yīyuàn gōngzuò.", "nghia": "Tôi làm việc ở bệnh viện."}, "vi_sao": "Cụm 在 + nơi chốn đứng trước động từ. Chỉ vài động từ như 住 mới cho 在 đứng sau: 住在北京."}},
+  {"id": 11, "ten": "想 và 要", "cong_thuc": "想 + động từ · 要 + động từ · 要 + danh từ", "giai_thich": "想 là muốn theo kiểu mong, đang tính. 要 dứt khoát hơn: nhất định làm, cần, hoặc muốn lấy một món. \"Không muốn\" nói là 不想.", "vi_du": [{"han": "我想去中国。", "pinyin": "Wǒ xiǎng qù Zhōngguó.", "nghia": "Tôi muốn đi Trung Quốc."}, {"han": "我要一杯茶。", "pinyin": "Wǒ yào yì bēi chá.", "nghia": "Cho tôi một cốc trà."}, {"han": "我不想吃米饭。", "pinyin": "Wǒ bù xiǎng chī mǐfàn.", "nghia": "Tôi không muốn ăn cơm."}], "loi": {"sai": "我不要去。", "dung": {"han": "我不想去。", "pinyin": "Wǒ bù xiǎng qù.", "nghia": "Tôi không muốn đi."}, "vi_sao": "不要 nghe rất gắt, và khi nói với người khác nó có nghĩa \"đừng\". Từ chối nhẹ nhàng thì dùng 不想."}},
+  {"id": 12, "ten": "Lượng từ 个", "cong_thuc": "Số + lượng từ + danh từ · 这 hoặc 那 + lượng từ + danh từ", "giai_thich": "Giữa số và danh từ phải có lượng từ, giống \"cái, con, quyển\". 个 dùng được cho người và phần lớn đồ vật khi chưa biết lượng từ riêng. Trước lượng từ, số hai là 两 chứ không phải 二.", "vi_du": [{"han": "三个人", "pinyin": "sān ge rén", "nghia": "ba người"}, {"han": "这个杯子", "pinyin": "zhège bēizi", "nghia": "cái cốc này"}, {"han": "两本书", "pinyin": "liǎng běn shū", "nghia": "hai quyển sách"}], "loi": {"sai": "二个朋友", "dung": {"han": "两个朋友", "pinyin": "liǎng ge péngyou", "nghia": "hai người bạn"}, "vi_sao": "Đếm số lượng thì dùng 两. 二 dùng khi đọc số, số thứ tự, ngày tháng."}},
+  {"id": 13, "ten": "了 cơ bản", "cong_thuc": "Động từ + 了 + số lượng + tân ngữ · Câu + 了", "giai_thich": "了 sau động từ báo việc đã làm xong. 了 cuối câu báo tình hình đã đổi khác. 了 không phải dấu hiệu thì quá khứ. Phủ định dùng 没 và bỏ 了.", "vi_du": [{"han": "我买了三个苹果。", "pinyin": "Wǒ mǎile sān ge píngguǒ.", "nghia": "Tôi đã mua ba quả táo."}, {"han": "下雨了。", "pinyin": "Xià yǔ le.", "nghia": "Mưa rồi."}, {"han": "我没买。", "pinyin": "Wǒ méi mǎi.", "nghia": "Tôi đã không mua."}], "loi": {"sai": "我昨天没去了。", "dung": {"han": "我昨天没去。", "pinyin": "Wǒ zuótiān méi qù.", "nghia": "Hôm qua tôi không đi."}, "vi_sao": "Đã có 没 thì không dùng 了. Câu tả trạng thái trong quá khứ như 昨天很冷 cũng không cần 了."}},
+  {"id": 14, "ten": "都 và 也", "cong_thuc": "Chủ ngữ + 也 + 都 + động từ hoặc tính từ", "giai_thich": "都 là \"đều\", 也 là \"cũng\". Cả hai là phó từ nên luôn đứng sau chủ ngữ và trước động từ. Dùng cả hai thì 也 đứng trước.", "vi_du": [{"han": "我们都是学生。", "pinyin": "Wǒmen dōu shì xuésheng.", "nghia": "Chúng tôi đều là học sinh."}, {"han": "我也是学生。", "pinyin": "Wǒ yě shì xuésheng.", "nghia": "Tôi cũng là học sinh."}, {"han": "他们也都很高兴。", "pinyin": "Tāmen yě dōu hěn gāoxìng.", "nghia": "Họ cũng đều rất vui."}], "loi": {"sai": "也我是学生。", "dung": {"han": "我也是学生。", "pinyin": "Wǒ yě shì xuésheng.", "nghia": "Tôi cũng là học sinh."}, "vi_sao": "也 và 都 không đứng trước chủ ngữ."}},
+  {"id": 15, "ten": "会 và 能", "cong_thuc": "会 + động từ · 能 + động từ", "giai_thich": "会 là biết làm một việc nhờ đã học. 能 là làm được vì đủ sức, đủ điều kiện hoặc được phép. 会 còn có nghĩa \"sẽ\" khi đoán việc sắp tới.", "vi_du": [{"han": "我会说汉语。", "pinyin": "Wǒ huì shuō Hànyǔ.", "nghia": "Tôi biết nói tiếng Trung."}, {"han": "我今天不能去。", "pinyin": "Wǒ jīntiān bù néng qù.", "nghia": "Hôm nay tôi không đi được."}, {"han": "明天会下雨。", "pinyin": "Míngtiān huì xià yǔ.", "nghia": "Ngày mai sẽ mưa."}], "loi": {"sai": "我能开车。", "dung": {"han": "我会开车。", "pinyin": "Wǒ huì kāi chē.", "nghia": "Tôi biết lái xe."}, "vi_sao": "Câu với 能 không sai ngữ pháp, nhưng nó nói \"lúc này tôi lái được\". Muốn nói mình đã học lái thì dùng 会."}}
+],
+"tinh_huong": [
+  {"id": "chao-hoi", "ten": "Chào hỏi"},
+  {"id": "gioi-thieu", "ten": "Giới thiệu"},
+  {"id": "so-dem", "ten": "Số đếm"},
+  {"id": "ngay-gio", "ten": "Ngày giờ"},
+  {"id": "mua-ban", "ten": "Tiền và mua bán"},
+  {"id": "hoi-duong", "ten": "Hỏi đường"},
+  {"id": "an-uong", "ten": "Ăn uống"}
+],
+"mau_cau": [
+  {"tinh_huong": "chao-hoi", "han": "你好！", "pinyin": "Nǐ hǎo!", "nghia": "Xin chào!"},
+  {"tinh_huong": "chao-hoi", "han": "您好！", "pinyin": "Nín hǎo!", "nghia": "Chào ông (bà)! (kính trọng)"},
+  {"tinh_huong": "chao-hoi", "han": "你好吗？", "pinyin": "Nǐ hǎo ma?", "nghia": "Bạn khỏe không?"},
+  {"tinh_huong": "chao-hoi", "han": "我很好，谢谢。你呢？", "pinyin": "Wǒ hěn hǎo, xièxie. Nǐ ne?", "nghia": "Tôi khỏe, cảm ơn. Còn bạn?"},
+  {"tinh_huong": "chao-hoi", "han": "好久不见！", "pinyin": "Hǎojiǔ bú jiàn!", "nghia": "Lâu rồi không gặp!"},
+  {"tinh_huong": "chao-hoi", "han": "明天见！", "pinyin": "Míngtiān jiàn!", "nghia": "Mai gặp lại!"},
+  {"tinh_huong": "gioi-thieu", "han": "你叫什么名字？", "pinyin": "Nǐ jiào shénme míngzi?", "nghia": "Bạn tên là gì?"},
+  {"tinh_huong": "gioi-thieu", "han": "我姓阮，叫阮明。", "pinyin": "Wǒ xìng Ruǎn, jiào Ruǎn Míng.", "nghia": "Tôi họ Nguyễn, tên là Nguyễn Minh."},
+  {"tinh_huong": "gioi-thieu", "han": "你是哪国人？", "pinyin": "Nǐ shì nǎ guó rén?", "nghia": "Bạn là người nước nào?"},
+  {"tinh_huong": "gioi-thieu", "han": "我是越南人。", "pinyin": "Wǒ shì Yuènán rén.", "nghia": "Tôi là người Việt Nam."},
+  {"tinh_huong": "gioi-thieu", "han": "认识你很高兴。", "pinyin": "Rènshi nǐ hěn gāoxìng.", "nghia": "Rất vui được làm quen với bạn."},
+  {"tinh_huong": "gioi-thieu", "han": "我会说一点儿汉语。", "pinyin": "Wǒ huì shuō yìdiǎnr Hànyǔ.", "nghia": "Tôi biết nói một chút tiếng Trung."},
+  {"tinh_huong": "so-dem", "han": "零、一、二、三、四、五", "pinyin": "líng, yī, èr, sān, sì, wǔ", "nghia": "không, một, hai, ba, bốn, năm"},
+  {"tinh_huong": "so-dem", "han": "六、七、八、九、十", "pinyin": "liù, qī, bā, jiǔ, shí", "nghia": "sáu, bảy, tám, chín, mười"},
+  {"tinh_huong": "so-dem", "han": "十一、二十、九十九", "pinyin": "shíyī, èrshí, jiǔshíjiǔ", "nghia": "mười một, hai mươi, chín mươi chín"},
+  {"tinh_huong": "so-dem", "han": "一百、一千", "pinyin": "yìbǎi, yìqiān", "nghia": "một trăm, một nghìn"},
+  {"tinh_huong": "so-dem", "han": "你的电话号码是多少？", "pinyin": "Nǐ de diànhuà hàomǎ shì duōshao?", "nghia": "Số điện thoại của bạn là bao nhiêu?"},
+  {"tinh_huong": "ngay-gio", "han": "现在几点？", "pinyin": "Xiànzài jǐ diǎn?", "nghia": "Bây giờ mấy giờ?"},
+  {"tinh_huong": "ngay-gio", "han": "现在三点半。", "pinyin": "Xiànzài sān diǎn bàn.", "nghia": "Bây giờ là ba giờ rưỡi."},
+  {"tinh_huong": "ngay-gio", "han": "今天几月几号？", "pinyin": "Jīntiān jǐ yuè jǐ hào?", "nghia": "Hôm nay ngày mấy tháng mấy?"},
+  {"tinh_huong": "ngay-gio", "han": "今天十二月二十五号。", "pinyin": "Jīntiān shí'èr yuè èrshíwǔ hào.", "nghia": "Hôm nay ngày 25 tháng 12."},
+  {"tinh_huong": "ngay-gio", "han": "今天星期几？", "pinyin": "Jīntiān xīngqī jǐ?", "nghia": "Hôm nay thứ mấy?"},
+  {"tinh_huong": "ngay-gio", "han": "明天星期天。", "pinyin": "Míngtiān xīngqītiān.", "nghia": "Ngày mai là chủ nhật."},
+  {"tinh_huong": "mua-ban", "han": "这个多少钱？", "pinyin": "Zhège duōshao qián?", "nghia": "Cái này bao nhiêu tiền?"},
+  {"tinh_huong": "mua-ban", "han": "二十块。", "pinyin": "Èrshí kuài.", "nghia": "Hai mươi tệ."},
+  {"tinh_huong": "mua-ban", "han": "太贵了！", "pinyin": "Tài guì le!", "nghia": "Đắt quá!"},
+  {"tinh_huong": "mua-ban", "han": "便宜一点儿，好吗？", "pinyin": "Piányi yìdiǎnr, hǎo ma?", "nghia": "Rẻ hơn một chút được không?"},
+  {"tinh_huong": "mua-ban", "han": "我要这个。", "pinyin": "Wǒ yào zhège.", "nghia": "Tôi lấy cái này."},
+  {"tinh_huong": "mua-ban", "han": "我不买了，谢谢。", "pinyin": "Wǒ bù mǎi le, xièxie.", "nghia": "Tôi không mua nữa, cảm ơn."},
+  {"tinh_huong": "hoi-duong", "han": "请问，洗手间在哪儿？", "pinyin": "Qǐngwèn, xǐshǒujiān zài nǎr?", "nghia": "Xin hỏi, nhà vệ sinh ở đâu?"},
+  {"tinh_huong": "hoi-duong", "han": "去医院怎么走？", "pinyin": "Qù yīyuàn zěnme zǒu?", "nghia": "Đến bệnh viện đi thế nào?"},
+  {"tinh_huong": "hoi-duong", "han": "在前面。", "pinyin": "Zài qiánmiàn.", "nghia": "Ở phía trước."},
+  {"tinh_huong": "hoi-duong", "han": "远吗？", "pinyin": "Yuǎn ma?", "nghia": "Có xa không?"},
+  {"tinh_huong": "hoi-duong", "han": "请再说一遍。", "pinyin": "Qǐng zài shuō yí biàn.", "nghia": "Xin nói lại một lần nữa."},
+  {"tinh_huong": "an-uong", "han": "你想吃什么？", "pinyin": "Nǐ xiǎng chī shénme?", "nghia": "Bạn muốn ăn gì?"},
+  {"tinh_huong": "an-uong", "han": "我要一杯茶。", "pinyin": "Wǒ yào yì bēi chá.", "nghia": "Cho tôi một cốc trà."},
+  {"tinh_huong": "an-uong", "han": "请给我菜单。", "pinyin": "Qǐng gěi wǒ càidān.", "nghia": "Cho tôi xin thực đơn."},
+  {"tinh_huong": "an-uong", "han": "我不吃辣。", "pinyin": "Wǒ bù chī là.", "nghia": "Tôi không ăn cay."},
+  {"tinh_huong": "an-uong", "han": "这个菜很好吃。", "pinyin": "Zhège cài hěn hǎochī.", "nghia": "Món này rất ngon."},
+  {"tinh_huong": "an-uong", "han": "服务员，买单！", "pinyin": "Fúwùyuán, mǎidān!", "nghia": "Em ơi, tính tiền!"}
+],
+"lo_trinh": [
+  {"tuan": 1, "ten": "Phát âm trước đã", "hoc": "Thanh mẫu, vận mẫu, bốn thanh và thanh nhẹ. Nghe rồi nhại lại thành tiếng, chưa cần viết chữ.", "chu_de": ["so", "hu-tu"], "ngu_phap": [], "mau_cau": ["chao-hoi", "so-dem"], "dat": "Nhìn pinyin đọc được đúng thanh; đếm từ 1 đến 99; chào, cảm ơn, xin lỗi."},
+  {"tuan": 2, "ten": "Chữ Hán và câu đầu tiên", "hoc": "Tám nét cơ bản, thứ tự nét, mười bộ thủ đầu. Mỗi ngày tập viết tay năm chữ.", "chu_de": ["dai-tu", "nguoi", "hoc"], "ngu_phap": [1, 2, 3, 4, 5], "mau_cau": ["gioi-thieu"], "dat": "Tự giới thiệu tên, quốc tịch, gia đình; hỏi và trả lời câu có 是, 吗, 什么."},
+  {"tuan": 3, "ten": "Thời gian, nơi chốn, mua bán", "hoc": "Mười bộ thủ còn lại. Luyện biến điệu của 不 và 一 qua con số và ngày giờ.", "chu_de": ["thoi-gian", "noi-chon", "an-uong", "do-vat"], "ngu_phap": [6, 7, 8, 9, 10], "mau_cau": ["ngay-gio", "mua-ban", "an-uong"], "dat": "Nói ngày giờ, hỏi giá, gọi món; tả đồ vật ở đâu bằng 在 và 有."},
+  {"tuan": 4, "ten": "Động từ, tính từ và ôn tập", "hoc": "Ôn phần phát âm còn yếu. Mỗi ngày làm một bài trắc nghiệm và lật lại các thẻ chưa thuộc.", "chu_de": ["hoat-dong", "dong-tu-nen", "tinh-chat"], "ngu_phap": [11, 12, 13, 14, 15], "mau_cau": ["hoi-duong"], "dat": "Kể việc hằng ngày, nói mình muốn gì và biết làm gì; làm bài trắc nghiệm cả 150 từ đúng từ 80% trở lên."}
+]
+}
+</script>
+
+<script>
+(function () {
+"use strict";
+
+var D = JSON.parse(document.getElementById("du-lieu").textContent);
+function $(id) { return document.getElementById(id); }
+
+/* ---------- dựng phần tử: mọi chuỗi đều vào trang bằng textContent ---------- */
+function el(tag, props, kids) {
+  var n = document.createElement(tag), k;
+  if (props) {
+    for (k in props) {
+      if (!Object.prototype.hasOwnProperty.call(props, k)) continue;
+      var v = props[k];
+      if (v === null || v === undefined || v === false) continue;
+      if (k === "text") n.textContent = v;
+      else if (k === "class") n.className = v;
+      else if (k === "on") { for (var ev in v) n.addEventListener(ev, v[ev]); }
+      else n.setAttribute(k, v === true ? "" : v);
+    }
+  }
+  if (kids) kids.forEach(function (c) { if (c) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+  return n;
+}
+function han(t, phon) { return el("span", { class: "han", lang: phon ? "zh-Hant" : "zh-Hans", text: t }); }
+function py(t) { return el("span", { class: "py", lang: "zh-Latn-pinyin", text: t }); }
+function o(kids, cls) {
+  var td = el("td", { class: cls || null });
+  (Array.isArray(kids) ? kids : [kids]).forEach(function (c) { if (c) td.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+  return td;
+}
+function hang(cells) { return el("tr", null, cells); }
+function xoa(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+function dauBang(ten) { return el("thead", null, [el("tr", null, ten.map(function (t) { return el("th", { scope: "col", text: t }); }))]); }
+function khungCuon(nhan, dau, than, lop) { return el("div", { class: "cuon" + (lop ? " " + lop : ""), tabindex: "0", role: "region", "aria-label": nhan }, [el("table", null, [dau, than])]); }
+
+/* ---------- giọng đọc: chỉ dùng giọng tiếng Trung phổ thông có sẵn trên máy ---------- */
+var giong = null;
+var GIONG_TOT = /ting|婷|lili|lilian|yu-?shu|li-?mu|shanshan|binbin|meijia|huihui|yaoyao|kangkang|xiaoxiao|xiaoyi|yunxi|yunyang/i;
+var GIONG_MAY = /^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;   /* giọng tổng hợp kiểu cũ, đọc tiếng Trung khó nghe */
+function diemGiong(v) {
+  if (v.localService === false) return -1;          /* giọng chạy trên máy chủ: bỏ, để không ra mạng */
+  var l = String(v.lang || "").replace(/_/g, "-").toLowerCase(), d;
+  if (l === "zh-cn" || l === "zh" || l === "cmn-cn" || l.indexOf("zh-hans") === 0 || l.indexOf("cmn-hans") === 0) d = 30;
+  else if (l === "zh-sg") d = 20;
+  else if (l === "zh-tw" || l === "cmn-tw" || l.indexOf("zh-hant-tw") === 0 || l.indexOf("cmn-hant") === 0) d = 10;
+  else return -1;                                   /* zh-HK, yue là tiếng Quảng Đông: không dùng */
+  var ten = String(v.name || "");
+  if (/ting-?ting|婷婷/i.test(ten)) d += 7;             /* giọng nữ chuẩn hay có sẵn nhất */
+  else if (GIONG_TOT.test(ten)) d += 5;
+  if (GIONG_MAY.test(ten)) d -= 5;
+  if (v["default"]) d += 1;
+  return d;
+}
+function timGiong() {
+  var ds = [], tot = null, diem = 0;
+  try { ds = window.speechSynthesis.getVoices() || []; } catch (e) { ds = []; }
+  for (var i = 0; i < ds.length; i++) { var d = diemGiong(ds[i]); if (d > diem) { diem = d; tot = ds[i]; } }
+  return tot;
+}
+var coMayDoc = "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function";
+function capNhatGiong(chot) {
+  var goc = document.documentElement;
+  giong = coMayDoc ? timGiong() : null;
+  if (giong) {
+    goc.classList.add("co-giong"); goc.classList.remove("khong-giong");
+    $("ten-giong").textContent = giong.name + ", " + giong.lang;
+  } else if (chot) {
+    goc.classList.remove("co-giong"); goc.classList.add("khong-giong");
+  }
+}
+function docTo(chu) {
+  if (!giong) return;
+  try {
+    window.speechSynthesis.cancel();
+    var u = new window.SpeechSynthesisUtterance(chu);
+    u.voice = giong; u.lang = giong.lang; u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  } catch (e) { /* máy không đọc được thì thôi, không báo lỗi */ }
+}
+function nutNghe(chu) {
+  return el("button", { type: "button", class: "nghe", "aria-label": "Nghe: " + chu, text: "Nghe",
+    on: { click: function (e) { e.stopPropagation(); docTo(chu); } } });
+}
+function vd(e, the) {
+  return el(the || "span", { class: "vd" }, [han(e.han), nutNghe(e.han), py(e.pinyin), el("span", { class: "ng", text: e.nghia })]);
+}
+
+/* ---------- pinyin: tách âm tiết và đặt dấu thanh (dùng cho bài chọn thanh) ---------- */
+var AM_TIET = {};
+("a o e ai ei ao ou an en ang eng er " +
+ "ba bo bai bei bao ban ben bang beng bi bie biao bian bin bing bu " +
+ "pa po pai pei pao pou pan pen pang peng pi pie piao pian pin ping pu " +
+ "ma mo me mai mei mao mou man men mang meng mi mie miao miu mian min ming mu " +
+ "fa fo fei fou fan fen fang feng fu " +
+ "da de dai dei dao dou dan den dang deng dong di die diao diu dian ding du duo dui duan dun " +
+ "ta te tai tao tou tan tang teng tong ti tie tiao tian ting tu tuo tui tuan tun " +
+ "na ne nai nei nao nou nan nen nang neng nong ni nie niao niu nian nin niang ning nu nuo nuan nü nüe " +
+ "la le lai lei lao lou lan lang leng long li lia lie liao liu lian lin liang ling lu luo luan lun lü lüe " +
+ "ga ge gai gei gao gou gan gen gang geng gong gu gua guo guai gui guan gun guang " +
+ "ka ke kai kei kao kou kan ken kang keng kong ku kua kuo kuai kui kuan kun kuang " +
+ "ha he hai hei hao hou han hen hang heng hong hu hua huo huai hui huan hun huang " +
+ "ji jia jie jiao jiu jian jin jiang jing jiong ju jue juan jun " +
+ "qi qia qie qiao qiu qian qin qiang qing qiong qu que quan qun " +
+ "xi xia xie xiao xiu xian xin xiang xing xiong xu xue xuan xun " +
+ "zha zhe zhi zhai zhei zhao zhou zhan zhen zhang zheng zhong zhu zhua zhuo zhuai zhui zhuan zhun zhuang " +
+ "cha che chi chai chao chou chan chen chang cheng chong chu chua chuo chuai chui chuan chun chuang " +
+ "sha she shi shai shei shao shou shan shen shang sheng shu shua shuo shuai shui shuan shun shuang " +
+ "re ri rao rou ran ren rang reng rong ru rua ruo rui ruan run " +
+ "za ze zi zai zei zao zou zan zen zang zeng zong zu zuo zui zuan zun " +
+ "ca ce ci cai cao cou can cen cang ceng cong cu cuo cui cuan cun " +
+ "sa se si sai sao sou san sen sang seng song su suo sui suan sun " +
+ "ya yo ye yao you yan yin yang ying yong yi yu yue yuan yun " +
+ "wa wo wai wei wan wen wang weng wu").split(" ").forEach(function (s) { AM_TIET[s] = true; });
+var DAU = { "\u0304": 1, "\u0301": 2, "\u030c": 3, "\u0300": 4 };
+var DAU_NGUOC = ["", "\u0304", "\u0301", "\u030c", "\u0300"];
+function tachThanh(s) {
+  var goc = "", thanh = 0, nfd = s.normalize("NFD");
+  for (var i = 0; i < nfd.length; i++) { if (DAU[nfd[i]]) thanh = DAU[nfd[i]]; else goc += nfd[i]; }
+  return { goc: goc.normalize("NFC"), thanh: thanh };
+}
+function datThanh(goc, thanh) {
+  if (!thanh) return goc;
+  var i = goc.indexOf("a");
+  if (i < 0) i = goc.indexOf("e");
+  if (i < 0 && goc.indexOf("ou") >= 0) i = goc.indexOf("o");
+  if (i < 0) { for (var k = 0; k < goc.length; k++) if ("aeiouü".indexOf(goc[k]) >= 0) i = k; }
+  return (goc.slice(0, i + 1) + DAU_NGUOC[thanh] + goc.slice(i + 1)).normalize("NFC");
+}
+function tachPhan(s) {
+  function di(i) {
+    if (i === s.length) return [];
+    if (i > 0 && s.slice(i) === "r") return [{ chu: "r", goc: null, thanh: 0 }];
+    for (var j = Math.min(s.length, i + 6); j > i; j--) {
+      var chu = s.slice(i, j), t = tachThanh(chu);
+      if (!AM_TIET[t.goc]) continue;
+      if (i > 0 && "aoe".indexOf(t.goc[0]) >= 0) continue;   /* trong một từ, âm tiết mở đầu bằng a, o, e phải có dấu ' đứng trước */
+      var con = di(j);
+      if (con) return [{ chu: chu, goc: t.goc, thanh: t.thanh }].concat(con);
+    }
+    return null;
+  }
+  return di(0);
+}
+/* "bú kèqi" -> [[bú],[kè,qi]]; trả null nếu có chỗ không tách được */
+function tachPinyin(p) {
+  var tu = p.toLowerCase().normalize("NFC").split(/[^a-zü\u00e0-\u01dc'\u2019]+/).filter(Boolean), ra = [];
+  for (var i = 0; i < tu.length; i++) {
+    var phan = tu[i].split(/['\u2019]/).filter(Boolean), am = [];
+    for (var j = 0; j < phan.length; j++) { var r = tachPhan(phan[j]); if (!r) return null; am = am.concat(r); }
+    ra.push(am);
+  }
+  return ra;
+}
+function boDau(s) {
+  return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").normalize("NFC");
+}
+
+/* ---------- 1. lộ trình ---------- */
+function tenTheoId(ds, id) { for (var i = 0; i < ds.length; i++) if (ds[i].id === id) return ds[i].ten; return id; }
+function tenChuDe(id) { return tenTheoId(D.chu_de, id); }
+function tuTheoChuDe(cd) { return D.tu_vung.filter(function (v) { return cd === "tat-ca" || v.chu_de === cd; }); }
+function veLoTrinh() {
+  var khung = $("lo-trinh");
+  D.lo_trinh.forEach(function (t) {
+    var tong = t.chu_de.reduce(function (a, id) { return a + tuTheoChuDe(id).length; }, 0);
+    var tv = t.chu_de.map(tenChuDe).join("; ") + " (" + tong + " từ)";
+    var np = t.ngu_phap.length ? "mẫu " + t.ngu_phap[0] + " đến " + t.ngu_phap[t.ngu_phap.length - 1] : "chưa cần";
+    var mc = t.mau_cau.map(function (id) { return tenTheoId(D.tinh_huong, id); }).join("; ");
+    khung.appendChild(el("div", { class: "tuan" }, [
+      el("div", { class: "so-tuan", text: "Tuần " + t.tuan }),
+      el("div", null, [
+        el("h3", { text: t.ten }),
+        el("p", { text: t.hoc }),
+        el("dl", null, [
+          el("dt", { text: "Từ vựng" }), el("dd", { text: tv }),
+          el("dt", { text: "Ngữ pháp" }), el("dd", { text: np }),
+          el("dt", { text: "Mẫu câu" }), el("dd", { text: mc }),
+          el("dt", { text: "Cuối tuần" }), chuCoHan(t.dat, "dd")
+        ])
+      ])
+    ]));
+  });
+}
+
+/* ---------- 2. phát âm ---------- */
+function oViDu(e) { return o([el("span", { class: "dong" }, [han(e.han), " ", py(e.pinyin), nutNghe(e.han)]), el("span", { class: "phu", text: e.nghia })]); }
+function vePhatAm() {
+  var tb = $("bang-thanh-mau");
+  D.thanh_mau.forEach(function (r) { tb.appendChild(hang([o(el("strong", { class: "py", text: r.am }), "hep"), o(r.gan), oViDu(r.vi_du)])); });
+  tb = $("bang-van-mau");
+  var truoc = "";
+  D.van_mau.forEach(function (r) {
+    if (r.nhom !== truoc) tb.appendChild(el("tr", { class: "nhom" }, [el("th", { colspan: "3", scope: "colgroup", text: r.nhom })]));
+    tb.appendChild(hang([o(el("strong", { class: "py", text: r.am }), "hep"), o(r.gan), oViDu(r.vi_du)]));
+    truoc = r.nhom;
+  });
+  tb = $("bang-thanh-dieu");
+  D.thanh_dieu.forEach(function (r) {
+    tb.appendChild(hang([o(el("strong", { text: r.ten }), "hep"), o(py(r.ky_hieu)), o(r.duong_net, "hep so-lieu"), o(r.mo_ta), o(r.gan), oViDu(r.vi_du)]));
+  });
+  var khung = $("bien-dieu-ds");
+  D.bien_dieu.forEach(function (b) {
+    var tieuDe = el("h4");
+    if (/^[\u4e00-\u9fff]+$/.test(b.ten)) { tieuDe.appendChild(document.createTextNode("Chữ ")); tieuDe.appendChild(han(b.ten)); }
+    else tieuDe.textContent = b.ten;
+    khung.appendChild(tieuDe);
+    khung.appendChild(el("p", { text: b.quy_tac }));
+    var than = el("tbody");
+    b.vi_du.forEach(function (e) {
+      than.appendChild(hang([o([han(e.han), nutNghe(e.han)], "hep"), o(py(e.pinyin), "hep"), o(py(e.doc), "hep"), o(e.nghia)]));
+    });
+    khung.appendChild(khungCuon("Ví dụ biến điệu: " + b.ten, dauBang(["Chữ", "Viết", "Đọc", "Nghĩa"]), than));
+  });
+}
+
+/* ---------- 3. chữ Hán ---------- */
+var NET = {
+  ngang: ["M7 22 L37 22", 7, 22], so: ["M22 6 L22 38", 22, 6], phay: ["M30 7 Q27 24 9 37", 30, 7], mac: ["M11 7 Q17 26 36 37", 11, 7],
+  cham: ["M17 13 Q22 17 26 25", 17, 13], hat: ["M9 32 L34 15", 9, 32], gap: ["M8 12 L32 12 L32 37", 8, 12], moc: ["M24 6 L24 33 Q24 38 15 31", 24, 6]
+};
+function hinhNet(ten) {
+  var NS = "http://www.w3.org/2000/svg", d = NET[ten];
+  var svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 44 44"); svg.setAttribute("class", "net-hinh"); svg.setAttribute("aria-hidden", "true");
+  if (!d) return svg;
+  var p = document.createElementNS(NS, "path");
+  p.setAttribute("d", d[0]); p.setAttribute("fill", "none"); p.setAttribute("stroke", "currentColor");
+  p.setAttribute("stroke-width", "4"); p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round");
+  var c = document.createElementNS(NS, "circle");
+  c.setAttribute("cx", d[1]); c.setAttribute("cy", d[2]); c.setAttribute("r", "3.6"); c.setAttribute("class", "dau-but");
+  svg.appendChild(p); svg.appendChild(c);
+  return svg;
+}
+function veChuHan() {
+  var tb = $("bang-net");
+  D.net.forEach(function (r) {
+    tb.appendChild(hang([o(hinhNet(r.hinh)), o(el("strong", { text: r.ten_viet }), "hep"), o([han(r.han), " ", py(r.pinyin)], "hep"), o(r.huong), o(han(r.vi_du), "hep")]));
+  });
+  tb = $("bang-thu-tu");
+  D.thu_tu_net.forEach(function (r) {
+    tb.appendChild(hang([o(el("strong", { text: r.quy_tac })), o([han(r.vi_du.han), " ", py(r.vi_du.pinyin), el("span", { class: "phu", text: r.vi_du.nghia })], "to hep"), chuCoHan(r.cach, "td")]));
+  });
+  tb = $("bang-bo-thu");
+  D.bo_thu.forEach(function (r) {
+    var cacVd = el("td");
+    r.vi_du.forEach(function (e) {
+      var mot = el("span", { class: "bo-vd" }, [han(e.han), " ", py(e.pinyin), " "]);
+      mot.appendChild(chuCoHan(e.nghia, "span"));
+      cacVd.appendChild(mot);
+    });
+    tb.appendChild(hang([o(han(r.bo), "to"), o([han(r.goc), " ", py(r.pinyin)], "hep"), o(r.hanviet, "hep"), o(r.nghia), chuCoHan(r.vi_tri, "td"), cacVd]));
+  });
+  tb = $("bang-gian-phon");
+  D.gian_phon.forEach(function (r) {
+    tb.appendChild(hang([o(han(r.gian), "to"), o(han(r.phon, true), "to"), o(py(r.pinyin)), o(r.nghia), chuCoHan(r.cach, "td")]));
+  });
+}
+
+/* ---------- 4. từ vựng ---------- */
+function hangTu(v) {
+  var oHan = o([han(v.han), nutNghe(v.han)], "c-han hep");
+  if (v.phon && v.phon !== v.han) oHan.appendChild(el("span", { class: "phu" }, ["phồn thể ", han(v.phon, true)]));
+  var oNghia = o(v.nghia, "c-nghia");
+  if (v.ghi_chu) { var gc = chuCoHan(v.ghi_chu, "span"); gc.className = "phu"; oNghia.appendChild(gc); }
+  return hang([oHan, o(py(v.pinyin), "c-py hep"), o(v.hanviet, "c-hv"), oNghia, o(vd(v.vi_du), "c-vd")]);
+}
+function khopTu(v, q) {
+  if (!q) return true;
+  var kho = [v.han, v.phon || "", boDau(v.pinyin).replace(/[\s']/g, ""), boDau(v.pinyin), boDau(v.nghia), boDau(v.hanviet), v.vi_du.han].join("\n");
+  return kho.indexOf(q) >= 0 || kho.indexOf(q.replace(/\s+/g, "")) >= 0;
+}
+function veTuVung() {
+  var cd = $("tv-chu-de").value, q = boDau($("tv-tim").value.trim()), tb = $("tv-than"), n = 0;
+  xoa(tb);
+  D.chu_de.forEach(function (c) {
+    if (cd !== "tat-ca" && cd !== c.id) return;
+    var ds = D.tu_vung.filter(function (v) { return v.chu_de === c.id && khopTu(v, q); });
+    if (!ds.length) return;
+    tb.appendChild(el("tr", { class: "nhom" }, [el("th", { colspan: "5", scope: "colgroup", text: c.ten + " · " + ds.length + " từ" })]));
+    ds.forEach(function (v) { tb.appendChild(hangTu(v)); n++; });
+  });
+  $("tv-dem").textContent = "Đang hiện " + n + "/" + D.tu_vung.length + " từ";
+  $("tv-trong").hidden = n > 0;
+}
+function napChuDe(sel) {
+  sel.appendChild(el("option", { value: "tat-ca", text: "Tất cả chủ đề (" + D.tu_vung.length + " từ)" }));
+  D.chu_de.forEach(function (c) { sel.appendChild(el("option", { value: c.id, text: c.ten + " (" + tuTheoChuDe(c.id).length + ")" })); });
+}
+function veHanViet() {
+  var tb = $("bang-tuong-ung");
+  D.tuong_ung.forEach(function (r) {
+    var cacVd = el("td");
+    r.vi_du.forEach(function (e, i) {
+      if (i) cacVd.appendChild(document.createTextNode(" · "));
+      cacVd.appendChild(el("span", { class: "hep" }, [han(e.han), " ", py(e.pinyin), " " + e.hanviet]));
+    });
+    tb.appendChild(hang([o(el("strong", { text: r.tq })), o(r.hv), cacVd]));
+  });
+  tb = $("bang-ban-gia");
+  D.ban_gia.forEach(function (r) {
+    tb.appendChild(hang([o([han(r.han), nutNghe(r.han)], "hep"), o(py(r.pinyin)), o(r.hanviet, "hep"), o(r.tuong), o(el("strong", { text: r.nghia }))]));
+  });
+}
+
+/* ---------- 5. ngữ pháp ---------- */
+/* tách chuỗi thành đoạn chữ Hán (gắn lang) và đoạn thường */
+function chuCoHan(s, the) {
+  var n = el(the || "span"), re = /[\u2e80-\u2fdf\u3400-\u9fff\uff08\uff09]+/g, cuoi = 0, m;
+  while ((m = re.exec(s))) {
+    if (m.index > cuoi) n.appendChild(document.createTextNode(s.slice(cuoi, m.index)));
+    n.appendChild(el("span", { class: "han nho", lang: "zh-Hans", text: m[0] }));
+    cuoi = m.index + m[0].length;
+  }
+  if (cuoi < s.length) n.appendChild(document.createTextNode(s.slice(cuoi)));
+  return n;
+}
+function veNguPhap() {
+  var khung = $("ngu-phap-ds");
+  D.ngu_phap.forEach(function (m) {
+    var ds = el("ul", { class: "vd-ds" });
+    m.vi_du.forEach(function (e) {
+      ds.appendChild(el("li", null, [el("span", null, [han(e.han), nutNghe(e.han)]), el("span", { class: "ng", text: e.nghia }), py(e.pinyin)]));
+    });
+    var congThuc = chuCoHan(m.cong_thuc, "p"); congThuc.className = "cong-thuc";
+    khung.appendChild(el("article", { class: "mau", id: "mau-" + m.id }, [
+      el("h3", null, [el("span", { class: "so", text: m.id + "." }), chuCoHan(m.ten, "span")]),
+      congThuc,
+      chuCoHan(m.giai_thich, "p"),
+      ds,
+      el("div", { class: "nham" }, [
+        el("p", null, [el("span", { class: "nhan", text: "Hay nhầm: " }), el("span", { class: "han sai-cau", lang: "zh-Hans", text: m.loi.sai })]),
+        el("p", { class: "dung-cau" }, [el("strong", { text: "Nên nói: " }), han(m.loi.dung.han), nutNghe(m.loi.dung.han), " ", py(m.loi.dung.pinyin), " · " + m.loi.dung.nghia]),
+        chuCoHan(m.loi.vi_sao, "p")
+      ])
+    ]));
+  });
+}
+
+/* ---------- 6. mẫu câu ---------- */
+function veMauCau() {
+  var khung = $("mau-cau-ds");
+  D.tinh_huong.forEach(function (t) {
+    var than = el("tbody");
+    D.mau_cau.forEach(function (c) { if (c.tinh_huong === t.id) than.appendChild(hang([o([han(c.han), nutNghe(c.han)]), o(py(c.pinyin)), o(c.nghia)])); });
+    khung.appendChild(el("h3", { id: "tinh-huong-" + t.id, text: t.ten }));
+    khung.appendChild(khungCuon("Mẫu câu: " + t.ten, dauBang(["Chữ Hán", "Pinyin", "Nghĩa"]), than, "xep"));
+  });
+}
+
+/* ---------- 7. tiến độ: lưu trong localStorage; hỏng thì vẫn chạy bằng bộ nhớ tạm ---------- */
+var KHOA = "tieng-trung-101.tien-do.v1";
+var tienDo = { thuoc: {}, lam: {} }, luuDuoc = true;
+function laDoiTuong(x) { return !!x && typeof x === "object" && !Array.isArray(x); }
+function napTienDo() {
+  try {
+    var s = window.localStorage.getItem(KHOA);
+    if (s) {
+      var d = JSON.parse(s);
+      if (laDoiTuong(d)) {
+        if (laDoiTuong(d.thuoc)) tienDo.thuoc = d.thuoc;
+        if (laDoiTuong(d.lam)) tienDo.lam = d.lam;
+      }
+    }
+    window.localStorage.setItem(KHOA + ".thu", "1"); window.localStorage.removeItem(KHOA + ".thu");
+  } catch (e) { luuDuoc = false; }
+}
+function luuTienDo() {
+  try { window.localStorage.setItem(KHOA, JSON.stringify(tienDo)); luuDuoc = true; } catch (e) { luuDuoc = false; }
+  veTienDo();
+}
+function demLam(ds) {
+  var dung = 0, tong = 0;
+  ds.forEach(function (v) { var r = tienDo.lam[v.id]; if (Array.isArray(r)) { dung += Number(r[0]) || 0; tong += (Number(r[0]) || 0) + (Number(r[1]) || 0); } });
+  return [dung, tong];
+}
+function veTienDo() {
+  var bo = tuTheoChuDe(lt.chuDe), thuoc = bo.filter(function (v) { return tienDo.thuoc[v.id]; }).length, lam = demLam(bo);
+  $("td-thuoc").textContent = thuoc + "/" + bo.length;
+  $("td-lam").textContent = String(lam[1]);
+  $("td-dung").textContent = lam[1] ? lam[0] + " (" + Math.round(lam[0] * 100 / lam[1]) + "%)" : "0";
+  var tb = $("bang-tien-do"); xoa(tb);
+  D.chu_de.forEach(function (c) {
+    var ds = tuTheoChuDe(c.id), t = ds.filter(function (v) { return tienDo.thuoc[v.id]; }).length, l = demLam(ds);
+    tb.appendChild(hang([o(c.ten), o(String(ds.length), "so-lieu"), o(t + "/" + ds.length, "so-lieu"), o(l[0] + " / " + l[1], "so-lieu")]));
+  });
+  $("bao-luu").classList.toggle("hien", !luuDuoc);
+}
+function tuTheoId(id) { for (var i = 0; i < D.tu_vung.length; i++) if (D.tu_vung[i].id === id) return D.tu_vung[i]; return null; }
+function tron(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* ---------- thẻ ghi nhớ ---------- */
+var lt = { chuDe: "tat-ca", chiChua: false, bo: [], vt: 0, lat: false };
+function lapBoThe(giuThuTu) {
+  var ds = tuTheoChuDe(lt.chuDe).filter(function (v) { return !lt.chiChua || !tienDo.thuoc[v.id]; }).map(function (v) { return v.id; });
+  if (giuThuTu) {
+    var con = {}, co = {};
+    ds.forEach(function (id) { con[id] = true; });
+    var cu = lt.bo.filter(function (id) { return con[id]; });
+    cu.forEach(function (id) { co[id] = true; });
+    ds = cu.concat(ds.filter(function (id) { return !co[id]; }));
+  }
+  lt.bo = ds;
+  if (lt.vt >= lt.bo.length) lt.vt = Math.max(0, lt.bo.length - 1);
+}
+function veThe() {
+  var khung = $("the-khung"), het = lt.bo.length === 0;
+  $("the-vung").hidden = het; $("the-het").hidden = !het;
+  if (het) return;
+  var v = tuTheoId(lt.bo[lt.vt]), thuoc = !!tienDo.thuoc[v.id];
+  xoa(khung);
+  khung.className = "the" + (thuoc ? " da-thuoc" : "");
+  khung.appendChild(el("div", { class: "vt" }, [el("span", { text: "Thẻ " + (lt.vt + 1) + "/" + lt.bo.length }), el("span", { text: thuoc ? "Đã thuộc" : tenChuDe(v.chu_de) })]));
+  if (!lt.lat) {
+    khung.appendChild(el("div", { class: "mat mat-truoc" }, [
+      el("span", { class: "han chu" + (v.han.length > 2 ? " dai" : ""), lang: "zh-Hans", text: v.han }),
+      el("span", { class: "goi-y", text: "Đọc thử thành tiếng rồi lật thẻ" })
+    ]));
+  } else {
+    khung.appendChild(el("div", { class: "mat mat-sau" }, [
+      el("span", null, [el("span", { class: "han chu", lang: "zh-Hans", text: v.han }), nutNghe(v.han)]),
+      py(v.pinyin),
+      el("span", { class: "hv", text: "Hán-Việt: " + v.hanviet }),
+      el("span", { class: "nghia", text: v.nghia }),
+      vd(v.vi_du, "div")
+    ]));
+  }
+  $("the-lat").textContent = lt.lat ? "Úp thẻ lại" : "Lật thẻ";
+  $("the-thuoc").setAttribute("aria-pressed", thuoc ? "true" : "false");
+  $("the-thuoc").textContent = thuoc ? "Bỏ dấu đã thuộc" : "Đã thuộc";
+  $("the-truoc").disabled = lt.bo.length < 2; $("the-sau").disabled = lt.bo.length < 2;
+}
+function latThe() { if (!lt.bo.length) return; lt.lat = !lt.lat; veThe(); }
+function chuyenThe(buoc) { if (!lt.bo.length) return; lt.vt = (lt.vt + buoc + lt.bo.length) % lt.bo.length; lt.lat = false; veThe(); }
+function danhDauThuoc() {
+  if (!lt.bo.length) return;
+  var id = lt.bo[lt.vt];
+  if (tienDo.thuoc[id]) delete tienDo.thuoc[id]; else tienDo.thuoc[id] = 1;
+  luuTienDo();
+  if (lt.chiChua && tienDo.thuoc[id]) { lapBoThe(true); lt.lat = false; }
+  veThe();
+}
+
+/* ---------- trắc nghiệm ---------- */
+var tn = null;
+var TEN_THANH = ["Thanh nhẹ", "Thanh 1", "Thanh 2", "Thanh 3", "Thanh 4"];
+var CAU_HOI = {
+  "han-nghia": "Chữ này nghĩa là gì?",
+  "nghia-han": "Chữ Hán nào mang nghĩa này?",
+  "thanh": "Âm tiết gạch chân mang thanh nào?"
+};
+function layNhieu(v, bo, n) {
+  var ung = bo.filter(function (x) { return x.id !== v.id; });
+  if (ung.length < n) ung = D.tu_vung.filter(function (x) { return x.id !== v.id; });
+  return tron(ung).slice(0, n);
+}
+function taoCau(loai, v, bo) {
+  var cau = { loai: loai, tu: v, lua: [], dung: 0 };
+  if (loai === "thanh") {
+    var tu = tachPinyin(v.pinyin), phang = [];
+    if (tu) tu.forEach(function (w, i) { w.forEach(function (a, j) { if (a.goc) phang.push([i, j]); }); });
+    if (phang.length) {
+      var chon = phang[Math.floor(Math.random() * phang.length)], am = tu[chon[0]][chon[1]];
+      cau.tu_tach = tu; cau.vi_tri = chon;
+      [1, 2, 3, 4, 0].forEach(function (t, i) { cau.lua.push({ nhan: TEN_THANH[t], py: datThanh(am.goc, t) }); if (t === am.thanh) cau.dung = i; });
+      return cau;
+    }
+    loai = cau.loai = "han-nghia";
+  }
+  tron([v].concat(layNhieu(v, bo, 3))).forEach(function (x, i) {
+    cau.lua.push(loai === "han-nghia" ? { nhan: x.nghia } : { han: x.han });
+    if (x.id === v.id) cau.dung = i;
+  });
+  return cau;
+}
+function batDauTracNghiem() {
+  var bo = tuTheoChuDe(lt.chuDe), so = Math.min(Number($("tn-so").value) || 10, bo.length), loai = $("tn-loai").value;
+  var kieu = ["han-nghia", "nghia-han", "thanh"];
+  tn = { cau: tron(bo).slice(0, so).map(function (v, i) { return taoCau(loai === "tron" ? kieu[i % 3] : loai, v, bo); }), vt: 0, kq: [], daChon: null };
+  if (loai === "tron") tn.cau = tron(tn.cau);
+  veCau(true);
+}
+function veBuoc() {
+  var b = el("div", { class: "buoc", "aria-hidden": "true" });
+  tn.cau.forEach(function (c, i) { b.appendChild(el("i", { class: i < tn.kq.length ? (tn.kq[i] ? "ok" : "no") : (i === tn.vt ? "ht" : null) })); });
+  return b;
+}
+function veDe(c, hienDapAn) {
+  var v = c.tu, de = el("div", { class: "de", id: "tn-de", tabindex: "-1" });
+  if (c.loai === "nghia-han") { de.textContent = v.nghia; return de; }
+  de.appendChild(han(v.han)); de.appendChild(nutNghe(v.han));
+  if (c.loai === "thanh") {
+    var dong = el("div", { class: "py", lang: "zh-Latn-pinyin" });
+    c.tu_tach.forEach(function (w, i) {
+      if (i) dong.appendChild(document.createTextNode(" "));
+      w.forEach(function (a, j) {
+        var chu = a.goc === null ? "r" : (hienDapAn ? a.chu : a.goc);
+        dong.appendChild(i === c.vi_tri[0] && j === c.vi_tri[1] ? el("b", { text: chu }) : document.createTextNode(chu));
+      });
+    });
+    de.appendChild(dong);
+  }
+  return de;
+}
+function veCau(cuonToi) {
+  var vung = $("tn-vung"), c = tn.cau[tn.vt], daTraLoi = tn.daChon !== null;
+  xoa(vung);
+  var hop = el("div", { class: "cau", id: "tn-hop" });
+  hop.appendChild(el("div", { class: "dau-cau" }, [
+    el("span", { text: "Câu " + (tn.vt + 1) + "/" + tn.cau.length }),
+    el("span", { text: "Đúng " + tn.kq.filter(Boolean).length + "/" + tn.kq.length })
+  ]));
+  hop.appendChild(veBuoc());
+  hop.appendChild(el("p", { class: "hoi", text: CAU_HOI[c.loai] }));
+  hop.appendChild(veDe(c, daTraLoi));
+  var lua = el("div", { class: "lua" });
+  c.lua.forEach(function (l, i) {
+    var than = el("span");
+    if (l.han) than.appendChild(han(l.han));
+    else if (l.py) { than.appendChild(document.createTextNode(l.nhan + " · ")); than.appendChild(py(l.py)); }
+    else than.appendChild(document.createTextNode(l.nhan));
+    var nut = el("button", { type: "button", "data-lua": String(i), disabled: daTraLoi, on: { click: function () { chonDapAn(i); } } },
+      [el("span", { class: "k", text: String(i + 1) }), than]);
+    if (daTraLoi && i === c.dung) { nut.className = "dung"; than.appendChild(el("span", { class: "kq", text: "Đáp án đúng" })); }
+    else if (daTraLoi && i === tn.daChon) { nut.className = "sai"; than.appendChild(el("span", { class: "kq", text: "Bạn chọn" })); }
+    lua.appendChild(nut);
+  });
+  hop.appendChild(lua);
+  if (daTraLoi) {
+    var dung = tn.daChon === c.dung, v = c.tu;
+    hop.appendChild(el("p", { class: "giai " + (dung ? "ok" : "no") }, [
+      el("b", { class: dung ? "ok" : "no", text: dung ? "Đúng. " : "Chưa đúng. " }),
+      han(v.han), " ", py(v.pinyin), " · " + v.nghia + " · Hán-Việt: " + v.hanviet
+    ]));
+    hop.appendChild(el("div", { class: "hang-nut" }, [
+      el("button", { type: "button", class: "nut chinh", id: "tn-tiep", text: tn.vt === tn.cau.length - 1 ? "Xem kết quả" : "Câu tiếp", on: { click: cauTiep } })
+    ]));
+  } else {
+    hop.appendChild(el("p", { class: "ghi", text: "Bấm vào đáp án, hoặc gõ phím số 1 đến " + c.lua.length + "." }));
+  }
+  vung.appendChild(hop);
+  if (daTraLoi) $("tn-tiep").focus({ preventScroll: true });
+  else $("tn-de").focus({ preventScroll: !cuonToi });
+}
+function chonDapAn(i) {
+  if (!tn || tn.daChon !== null) return;
+  var c = tn.cau[tn.vt];
+  if (i < 0 || i >= c.lua.length) return;
+  tn.daChon = i;
+  var dung = i === c.dung, r = tienDo.lam[c.tu.id];
+  tn.kq.push(dung);
+  if (!Array.isArray(r)) r = [0, 0];
+  tienDo.lam[c.tu.id] = [(Number(r[0]) || 0) + (dung ? 1 : 0), (Number(r[1]) || 0) + (dung ? 0 : 1)];
+  luuTienDo();
+  veCau(false);
+}
+function cauTiep() {
+  if (!tn) return;
+  if (tn.vt === tn.cau.length - 1) { veKetQua(); return; }
+  tn.vt++; tn.daChon = null; veCau(false);
+}
+function veKetQua() {
+  var vung = $("tn-vung"), dung = tn.kq.filter(Boolean).length, tong = tn.cau.length;
+  xoa(vung);
+  var hop = el("div", { class: "cau", id: "tn-hop" });
+  hop.appendChild(el("p", { class: "hoi", text: "Kết quả" }));
+  hop.appendChild(el("div", { class: "diem", id: "tn-de", tabindex: "-1", text: dung + "/" + tong }));
+  hop.appendChild(el("p", { text: dung === tong ? "Đúng hết. Thử chủ đề khác hoặc kiểu câu hỏi khác." :
+    (dung * 100 >= tong * 80 ? "Khá vững. Xem lại mấy từ dưới đây rồi làm thêm một lượt." : "Chưa chắc. Lật thẻ chủ đề này thêm một vòng rồi làm lại.") }));
+  var sai = tn.cau.filter(function (c, i) { return !tn.kq[i]; });
+  if (sai.length) {
+    var ds = el("ul", { class: "xem-lai" });
+    sai.forEach(function (c) { var v = c.tu; ds.appendChild(el("li", null, [han(v.han), nutNghe(v.han), " ", py(v.pinyin), " · " + v.nghia])); });
+    hop.appendChild(el("h4", { text: "Cần xem lại" })); hop.appendChild(ds);
+  }
+  hop.appendChild(el("div", { class: "hang-nut" }, [el("button", { type: "button", class: "nut chinh", id: "tn-lai", text: "Làm bài mới", on: { click: batDauTracNghiem } })]));
+  vung.appendChild(hop);
+  tn = null;
+  $("tn-de").focus({ preventScroll: true });
+}
+
+/* ---------- bảng rộng hơn màn hình: báo cho người đọc biết là vuốt ngang được ---------- */
+function danhDauBangRong() {
+  var ds = document.querySelectorAll(".cuon");
+  for (var i = 0; i < ds.length; i++) {
+    var c = ds[i], truoc = c.previousElementSibling, rong = c.scrollWidth > c.clientWidth + 1;
+    if (rong && !(truoc && truoc.classList.contains("vuot"))) {
+      truoc = el("p", { class: "vuot", text: "Bảng rộng hơn màn hình: vuốt ngang trong khung để xem hết." });
+      c.parentNode.insertBefore(truoc, c);
+    }
+    if (truoc && truoc.classList.contains("vuot")) truoc.classList.toggle("hien", rong);
+    if (rong) c.setAttribute("tabindex", "0"); else c.removeAttribute("tabindex");   /* chỉ khung cuộn được mới cần nhận focus */
+  }
+}
+
+/* ---------- mục lục: tô mục đang đọc ---------- */
+function theoDoiMucLuc() {
+  var lk = document.querySelectorAll(".muc-luc a"), muc = [];
+  for (var i = 0; i < lk.length; i++) { var s = document.getElementById(lk[i].getAttribute("href").slice(1)); if (s) muc.push([s, lk[i]]); }
+  function capNhat() {
+    var chon = muc[0];
+    for (var i = 0; i < muc.length; i++) { if (muc[i][0].getBoundingClientRect().top <= 120) chon = muc[i]; }
+    muc.forEach(function (m) { if (m === chon) m[1].setAttribute("aria-current", "true"); else m[1].removeAttribute("aria-current"); });
+  }
+  var cho = false;
+  window.addEventListener("scroll", function () { if (cho) return; cho = true; window.requestAnimationFrame(function () { cho = false; capNhat(); }); }, { passive: true });
+  capNhat();
+}
+
+/* ---------- khởi động ---------- */
+napTienDo();
+veLoTrinh(); vePhatAm(); veChuHan();
+napChuDe($("tv-chu-de")); napChuDe($("lt-chu-de"));
+veTuVung(); veHanViet(); veNguPhap(); veMauCau();
+lapBoThe(false); veThe(); veTienDo(); theoDoiMucLuc(); danhDauBangRong();
+var choDoRong = 0;
+window.addEventListener("resize", function () { window.clearTimeout(choDoRong); choDoRong = window.setTimeout(danhDauBangRong, 150); });
+
+$("tv-chu-de").addEventListener("change", veTuVung);
+$("tv-tim").addEventListener("input", veTuVung);
+$("lt-chu-de").addEventListener("change", function () {
+  lt.chuDe = this.value; lt.vt = 0; lt.lat = false; lapBoThe(false); veThe(); veTienDo();
+  if (tn) { tn = null; xoa($("tn-vung")); }
+});
+$("the-chua-thuoc").addEventListener("change", function () { lt.chiChua = this.checked; lt.vt = 0; lt.lat = false; lapBoThe(false); veThe(); });
+$("the-lat").addEventListener("click", latThe);
+$("the-truoc").addEventListener("click", function () { chuyenThe(-1); });
+$("the-sau").addEventListener("click", function () { chuyenThe(1); });
+$("the-thuoc").addEventListener("click", danhDauThuoc);
+$("the-tron").addEventListener("click", function () { lt.bo = tron(lt.bo); lt.vt = 0; lt.lat = false; veThe(); });
+$("the-khung").addEventListener("click", function (e) { if (e.target.closest && e.target.closest("button")) return; latThe(); });
+$("the-khung").addEventListener("keydown", function (e) {
+  if (e.target !== this || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === " " || e.key === "Enter") { e.preventDefault(); latThe(); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); chuyenThe(1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); chuyenThe(-1); }
+  else if (e.key === "t" || e.key === "T") { e.preventDefault(); danhDauThuoc(); }
+});
+$("tn-bat-dau").addEventListener("click", batDauTracNghiem);
+$("tn-vung").addEventListener("keydown", function (e) {
+  if (!tn || tn.daChon !== null || e.altKey || e.ctrlKey || e.metaKey) return;
+  var so = parseInt(e.key, 10);
+  if (so >= 1 && so <= tn.cau[tn.vt].lua.length) { e.preventDefault(); chonDapAn(so - 1); }
+});
+var choXoa = false;
+$("xoa-tien-do").addEventListener("click", function () {
+  if (!choXoa) {
+    choXoa = true; this.textContent = "Bấm lần nữa để xóa hẳn";
+    $("xoa-ghi").textContent = "Thao tác này xóa mọi thẻ đã thuộc và kết quả trắc nghiệm trên trình duyệt này.";
+    return;
+  }
+  choXoa = false; this.textContent = "Xóa tiến độ";
+  tienDo = { thuoc: {}, lam: {} };
+  try { window.localStorage.removeItem(KHOA); } catch (e) { luuDuoc = false; }
+  $("xoa-ghi").textContent = "Đã xóa tiến độ.";
+  lapBoThe(false); veThe(); veTienDo();
+});
+
+capNhatGiong(false);
+if (coMayDoc) {
+  try { window.speechSynthesis.addEventListener("voiceschanged", function () { capNhatGiong(true); }); } catch (e) { /* trình duyệt cũ không có sự kiện này */ }
+  window.setTimeout(function () { capNhatGiong(true); }, 1500);
+} else {
+  capNhatGiong(true);
+}
+})();
+</script>
+</body>
+</html>
